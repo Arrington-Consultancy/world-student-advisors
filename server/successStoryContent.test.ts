@@ -35,16 +35,17 @@ const byId = (id: string) => {
 describe("the stories Tim Hunt sent", () => {
   // Tom Arrington, 2 December 2026: Ghana stays on the page, with a story
   // about the students only and no member of staff named.
-  it("are twelve, two each for Angola and Kenya and one for each other country", () => {
+  // Tim Hunt, 30 November 2026: Anita Bharti, the first story from India.
+  it("are thirteen, two each for Angola and Kenya and one for each other country", () => {
     const count = (slug: string) => SUCCESS_STORIES.filter(s => s.countrySlug === slug).length;
-    expect(SUCCESS_STORIES).toHaveLength(12);
-    expect(new Set(SUCCESS_STORIES.map(s => s.id)).size).toBe(12);
+    expect(SUCCESS_STORIES).toHaveLength(13);
+    expect(new Set(SUCCESS_STORIES.map(s => s.id)).size).toBe(13);
     expect(count("angola")).toBe(2);
     expect(count("kenya")).toBe(2);
-    for (const slug of ["ghana", "malawi", "nigeria", "south-sudan", "tanzania", "uganda", "zambia", "zimbabwe"]) {
+    for (const slug of ["ghana", "india", "malawi", "nigeria", "south-sudan", "tanzania", "uganda", "zambia", "zimbabwe"]) {
       expect(count(slug), slug).toBe(1);
     }
-    expect(SUCCESS_STORY_PATHS).toHaveLength(10);
+    expect(SUCCESS_STORY_PATHS).toHaveLength(11);
   });
 
   it("names each person as Tim did", () => {
@@ -52,6 +53,7 @@ describe("the stories Tim Hunt sent", () => {
       "Edivalda Correia Felix Diogo",
       "Dr António Gaspar Cosme",
       "Ghanaian students at Aberystwyth University",
+      "Anita Bharti",
       "Sylvester Kututa",
       "Richard Musembi",
       "Madalitso Dube",
@@ -87,7 +89,7 @@ describe("the photographs", () => {
   const all = SUCCESS_STORIES.flatMap(images);
 
   it("are all on the site, described for screen readers, at the size the page reserves", () => {
-    expect(new Set(all.map(i => i.src)).size).toBe(20);
+    expect(new Set(all.map(i => i.src)).size).toBe(21);
     for (const i of all) {
       const file = `client/public${i.src}`;
       expect(existsSync(file), file).toBe(true);

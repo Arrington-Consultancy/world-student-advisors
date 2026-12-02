@@ -79,10 +79,11 @@ async function render(element: unknown, path = "/student-success-stories"): Prom
   return renderToString(React.createElement(Router, { ssrPath: path }, element as never));
 }
 
-describe("the ten countries, in Tim Hunt's order", () => {
-  it("are the ten on his design, each with a flag on the site", () => {
+describe("the countries, in Tim Hunt's order", () => {
+  // Ten on his design of 11 November 2026; India added at 03 on 30 November.
+  it("are the eleven he listed, each with a flag on the site", () => {
     expect(SUCCESS_STORY_COUNTRIES.map(c => c.name)).toEqual([
-      "Angola", "Ghana", "Kenya", "Malawi", "Nigeria", "South Sudan", "Tanzania", "Uganda", "Zambia", "Zimbabwe",
+      "Angola", "Ghana", "India", "Kenya", "Malawi", "Nigeria", "South Sudan", "Tanzania", "Uganda", "Zambia", "Zimbabwe",
     ]);
     for (const c of SUCCESS_STORY_COUNTRIES) {
       expect(existsSync(`client/public/flags/${c.flagCode}.svg`), c.name).toBe(true);
