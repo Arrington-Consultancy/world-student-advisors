@@ -95,17 +95,8 @@ const offices = [
     whatsapp: "+234 818 204 9068",
     email: "NigeriaOffice@worldstudentadvisors.com",
   },
-  {
-    country: "Ghana",
-    role: "Ghana Office",
-    name: "Gladys Naadi",
-    title: "Director for Ghana",
-    address: "Afotey Osapesua Avenue, Adjiringanor, East Legon, Accra, Ghana",
-    // Tim Hunt, 24 October 2026 ("Gladys Landing Page.docx"): her WhatsApp
-    // is +233 55 521 6156, as on /speak-to-gladys.
-    whatsapp: "+233 55 521 6156",
-    email: "GhanaOffice@worldstudentadvisors.com",
-  },
+  // Tim Hunt, 2 December 2026: no Ghana Office is listed. The address
+  // shown was a private one, so it is off this page, the footer and About.
   {
     country: "Angola",
     role: "Angola Office",

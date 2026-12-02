@@ -78,7 +78,7 @@ export default function About() {
                   { label: "Training", value: "British Council UK knowledge-trained counsellors" },
                   { label: "Model", value: "One dedicated counsellor per student" },
                   { label: "Cost to students", value: "Free, funded by education partners" },
-                  { label: "Offices", value: "United Kingdom, Kenya, Nigeria, Ghana" },
+                  { label: "Offices", value: "United Kingdom, Kenya, Nigeria" },
                   { label: "Reach", value: "Students from 8+ African countries" },
                 ].map((item) => (
                   <div key={item.label} className="flex justify-between items-baseline border-b border-border/40 pb-4">
@@ -137,12 +137,11 @@ export default function About() {
             </div>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               { country: "United Kingdom", city: "Clevedon, North Somerset", role: "UK Head Office", detail: "England, United Kingdom" },
               { country: "Kenya", city: "Nairobi", role: "Sub-Saharan Regional Office", detail: "Waiyaki Way, Off Uthiru-Cooperation, Nafra Building" },
               { country: "Nigeria", city: "Ibadan, Oyo State", role: "West Africa Office", detail: "DSTV Complex, Akala Express Way" },
-              { country: "Ghana", city: "Accra, East Legon", role: "West Africa Office", detail: "Afotey Osapesua Avenue" },
             ].map((office, i) => (
               <ScrollReveal key={office.country} delay={i * 60}>
                 <div className="border-t-2 border-wsa-red/30 pt-6">
