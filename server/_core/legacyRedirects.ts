@@ -16,6 +16,11 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   "/who-we-are": "/about",
   "/AboutUS": "/about",
   "/meet-our-counsellors": "/our-team",
+  // Pages taken down on Tom Arrington's instruction of 2 December 2026.
+  // Links and adverts already in circulation land on the general contact
+  // pages instead of a dead end.
+  "/speak-to-gladys": "/contact",
+  "/speak-to-gladys-thank-you": "/contact/thank-you",
 };
 
 /** 301s a known legacy path to its current equivalent, preserving any query

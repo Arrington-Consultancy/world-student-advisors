@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "fs";
 import { REGIONAL_REPRESENTATIVES } from "../../client/src/lib/team";
-import { GLADYS_PAGE } from "../../client/src/lib/speakToGladys";
 
 /**
  * Contact details that had drifted apart, corrected on Tom Arrington's
@@ -12,14 +11,7 @@ const contact = read("client/src/pages/Contact.tsx");
 const footer = read("client/src/components/Footer.tsx");
 const portal = read("client/src/pages/Portal.tsx");
 
-describe("Gladys's WhatsApp is the one Tim gave on 24 October 2026, everywhere", () => {
-  it("on /speak-to-gladys, the Contact page and Our Team", () => {
-    expect(GLADYS_PAGE.advisor.whatsapp).toBe("+233 55 521 6156");
-    const gladys = REGIONAL_REPRESENTATIVES.find(p => p.name.startsWith("Gladys"))!;
-    expect(gladys.whatsapp).toBe("+233 55 521 6156");
-    expect(gladys.role).toBe("Director for Ghana");
-  });
-
+describe("details taken off the site", () => {
   // Tim Hunt, 2 December 2026: "Remove any reference to a Ghana Office."
   // The address was a private one.
   it("lists no Ghana Office, and not its address, on the Contact page, the footer or About", () => {

@@ -249,18 +249,6 @@ export const REGIONAL_REPRESENTATIVES: RegionalRepresentative[] = [
   // Sarafina Kihumbu removed: Tim Hunt, 29 October 2026, "Sarafina has left".
   // Claudia Ingado now uses the WhatsApp number that was listed for her.
   {
-    name: "Gladys Naadi Banhu",
-    // Tim Hunt's title for her, 24 October 2026, as on /contact and /speak-to-gladys.
-    role: "Director for Ghana",
-    location: "Ghana",
-    region: "Ghana",
-    email: "",
-    // Tim Hunt, 24 October 2026: +233 55 521 6156, as on /speak-to-gladys.
-    whatsapp: "+233 55 521 6156",
-    photo: "/manus-storage/gladys_naadi_banhu_7d1e632e.jpg",
-    britishCouncil: true,
-  },
-  {
     name: "Dr. Dele Kogbe",
     role: "Higher Education Consultant",
     location: "Nigeria",

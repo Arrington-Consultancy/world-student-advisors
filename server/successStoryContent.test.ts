@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "fs";
 import { SUCCESS_STORIES, SUCCESS_STORY_PATHS, type StoryImage, type SuccessStory } from "../shared/successStories";
 
 /**
- * Tim Hunt's twelve Student Success Stories (11 November 2026), released by
+ * Tim Hunt's Student Success Stories (11 November 2026), released by
  * Tom Arrington on 12 November 2026. What these hold: the stories and
  * countries Tim sent; every photograph on the site with its hidden data
  * removed; the AI-made Clevedon Pier picture labelled as an illustration;
@@ -33,6 +33,8 @@ const byId = (id: string) => {
 };
 
 describe("the stories Tim Hunt sent", () => {
+  // Tom Arrington, 2 December 2026: Ghana stays on the page, with a story
+  // about the students only and no member of staff named.
   it("are twelve, two each for Angola and Kenya and one for each other country", () => {
     const count = (slug: string) => SUCCESS_STORIES.filter(s => s.countrySlug === slug).length;
     expect(SUCCESS_STORIES).toHaveLength(12);
@@ -49,7 +51,7 @@ describe("the stories Tim Hunt sent", () => {
     expect(SUCCESS_STORIES.map(s => (s.identity.kind === "named" ? s.identity.displayName : ""))).toEqual([
       "Edivalda Correia Felix Diogo",
       "Dr António Gaspar Cosme",
-      "Gladys Banhu Naadi",
+      "Ghanaian students at Aberystwyth University",
       "Sylvester Kututa",
       "Richard Musembi",
       "Madalitso Dube",
@@ -85,7 +87,7 @@ describe("the photographs", () => {
   const all = SUCCESS_STORIES.flatMap(images);
 
   it("are all on the site, described for screen readers, at the size the page reserves", () => {
-    expect(new Set(all.map(i => i.src)).size).toBe(22);
+    expect(new Set(all.map(i => i.src)).size).toBe(20);
     for (const i of all) {
       const file = `client/public${i.src}`;
       expect(existsSync(file), file).toBe(true);

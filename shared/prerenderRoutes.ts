@@ -62,7 +62,6 @@ export const PRERENDER_ROUTES: readonly string[] = [
   "/nigeria-postgraduate",
   "/speak-to-juliet",
   "/speak-to-madalitso",
-  "/speak-to-gladys",
   "/speak-to-eldah",
   "/speak-to-claudia",
   "/speak-to-pedro",

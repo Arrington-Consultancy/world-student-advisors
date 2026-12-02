@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "fs";
 import { MADALITSO_PAGE } from "../../client/src/lib/speakToMadalitso";
-import { GLADYS_PAGE } from "../../client/src/lib/speakToGladys";
 import { MADALITSO_READ_FIRST as N } from "../../client/src/lib/madalitsoReadFirst";
 
 /**
@@ -29,9 +28,8 @@ const kwachaMillions = (s: string) => [...s.matchAll(/MK([\d.]+) (?:million|mili
 const allLines = (v: typeof EN) => v.points.flatMap(p => [p.body, ...(p.costs ?? [])]);
 
 describe("where the notice appears", () => {
-  it("is on Madalitso's page, and not on Gladys's", () => {
+  it("is on Madalitso's page", () => {
     expect(MADALITSO_PAGE.readFirst).toBe(N);
-    expect(GLADYS_PAGE.readFirst).toBeUndefined();
   });
 
   it("is offered three times: above the first WhatsApp button, in the closing section and above the form", () => {

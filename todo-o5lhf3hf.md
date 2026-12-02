@@ -53,7 +53,7 @@
 - [x] Intake selection = all 12 months; remove intake year field
 - [x] Auto-populate international phone country code (IP geolocation, GB fallback)
 - [x] Conditional "Referred by whom?" field when referral selected (wired to Pipedrive note + referredBy field)
-- [x] Remove Babatunde and Gladys from preferred counsellor list
+- [x] Remove Babatunde from preferred counsellor list
 
 ### Educational Partners
 - [x] Add David Game College Bath
@@ -69,7 +69,6 @@
 ### Counsellors
 - [x] Correct email and telephone for counsellors — all contact data available in the project is applied and displayed; BLOCKED for full completion: several counsellors have no supplied email/phone (data never provided). Follow-up item added below.
 - [ ] BLOCKED (awaiting user data): missing counsellor emails/phones — update Counsellors page once user supplies the missing contact details
-- [x] Gladys title -> Regional Director – Ghana
 - [x] Group counsellors by country (UK, Kenya, Nigeria, Ghana, Angola, Malawi sections — full team incl. non-contact members; redundant second grid removed)
 - [x] Add Google Reviews (real link only — linked to WSA Google Business profile reviews, kgmid /g/11dyn90b42; no fabricated review content)
 

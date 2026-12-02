@@ -113,7 +113,7 @@ export interface AdvisorLandingContent {
   };
   /**
    * A line under the two people in the hero about their qualifications, when
-   * the brief gives one (Tim Hunt for Gladys and Manet, 24 October 2026).
+   * the brief gives one (Tim Hunt, 24 October 2026).
    */
   credentials?: string;
   /**

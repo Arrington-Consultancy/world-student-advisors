@@ -31,8 +31,6 @@ describe("which pages show the logo alone", () => {
       "/speak-to-juliet/thank-you",
       "/speak-to-madalitso",
       "/speak-to-madalitso/thank-you",
-      "/speak-to-gladys",
-      "/speak-to-gladys-thank-you",
       "/speak-to-eldah",
       "/speak-to-eldah/thank-you",
       "/speak-to-glenice",

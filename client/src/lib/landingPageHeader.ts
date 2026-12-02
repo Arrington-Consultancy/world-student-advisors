@@ -19,13 +19,11 @@
  * same Website Registration Form as /contact.
  *
  * Each entry also covers the page's own thank-you page: "/speak-to-eldah"
- * covers "/speak-to-eldah/thank-you", and "/speak-to-gladys" covers
- * "/speak-to-gladys-thank-you", the one thank-you page named that way.
+ * covers "/speak-to-eldah/thank-you".
  */
 export const LOGO_ONLY_HEADER_PAGES = Object.freeze([
   "/speak-to-juliet",
   "/speak-to-madalitso",
-  "/speak-to-gladys",
   "/speak-to-eldah",
   "/speak-to-glenice",
   "/speak-to-manet",
