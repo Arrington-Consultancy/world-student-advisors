@@ -57,6 +57,9 @@ interface Content {
   versions: StoryVersion[];
   studentWasChild?: boolean;
   includesSensitiveData?: boolean;
+  /** For a story approved after the first twelve: its own approval date and evidence. */
+  approved?: string;
+  evidence?: string;
 }
 
 /** Tom Arrington, 12 November 2026: "They have approved", then "live". */
@@ -70,12 +73,12 @@ function released(c: Content): SuccessStory {
     identity: { kind: "named", displayName: c.name },
     countrySlug: c.countrySlug,
     versions: c.versions,
-    evidence: { reference: EVIDENCE, evidenceDate: APPROVED, reviewOwner: "Tim Hunt" },
+    evidence: { reference: c.evidence ?? EVIDENCE, evidenceDate: c.approved ?? APPROVED, reviewOwner: "Tim Hunt" },
     consent: {
       recorded: true,
       scope: ["website"],
       // Approved without an end date; a withdrawal takes it down everywhere.
-      duration: { from: APPROVED, until: null },
+      duration: { from: c.approved ?? APPROVED, until: null },
       finalWordingApproved: true,
       finalVisualApproved: true,
       studentWasChild: c.studentWasChild ?? false,
@@ -84,7 +87,7 @@ function released(c: Content): SuccessStory {
     publication: { status: "published", publishedLocations: ["website"] },
     outcomeClaimsVerified: true,
     includesSensitiveData: c.includesSensitiveData ?? false,
-    sensitiveDataAuthority: c.includesSensitiveData ? `Approved for the website with these words, ${APPROVED}` : "",
+    sensitiveDataAuthority: c.includesSensitiveData ? `Approved for the website with these words, ${c.approved ?? APPROVED}` : "",
     claimsRegulatedImmigrationAdvice: false,
     regulatedAdviceAuthority: "",
     humanApprovalToPublish: true,
@@ -179,6 +182,35 @@ export const STORY_CONTENT: Content[] = [
         blocks: [
           p("In May 2026, Tim Hunt, WSA’s Managing Director, met ten Ghanaian students WSA had helped place at Aberystwyth University. It was a wonderful meeting. The students were happy with their experience, particularly the free student accommodation included in their offers."),
           p("Aberystwyth’s hospitality was second to none, with fantastic facilities and a great deal to offer international students."),
+        ],
+      }),
+    ],
+  },
+  {
+    // Tim Hunt, 30 November 2026 ("Add India to Student Success Stories"),
+    // with her story in Word and PDF and her portrait. Approval confirmed
+    // by Tom Arrington on 2 December 2026, on the telephone with Tim. The
+    // words are hers as Tim sent them. The mock interview she describes is
+    // interview practice, which the site already offers; nothing here says
+    // WSA advised on her visa application.
+    id: "india-anita-bharti",
+    name: "Anita Bharti",
+    countrySlug: "india",
+    approved: "2026-12-02",
+    evidence:
+      "Tim Hunt's story and portrait of 30 November 2026 (email, Add India to Student Success Stories); approval confirmed by Tom Arrington, 2 December 2026",
+    versions: [
+      en({
+        title: "Anita Bharti’s story: Returning to study after 20 years",
+        byline: [],
+        blocks: [
+          img("india/anita-bharti", "Anita Bharti", 1150, 1186),
+          p("My name is Anita Bharti, and I come from New Delhi, India. After 20 years away from education, I wanted to study for a master’s degree in the UK. At first, I struggled to find a university in London that suited my circumstances. Then I discovered the University of Hertfordshire. My Class 12 English marks met the language requirement for my course, so I applied independently and was delighted to receive an unconditional offer."),
+          p("I paid my tuition fees, passed the university’s interview and submitted my student visa application. Five days later, I received an invitation to a credibility interview with UK Visas and Immigration (UKVI). I had already spoken to the university, but this was a different interview and I felt unprepared. I asked to reschedule and began looking for someone who could help me practise."),
+          p("That was how I found Tim Hunt and WorldStudentAdvisors (WSA). I sent an enquiry and heard back within 24 hours. Tim explained that WSA provides free interview preparation and mock interviews to students it has placed. As I had applied independently to a university that WSA works with, he offered to help me as a gesture of goodwill."),
+          p("The team asked me to send my CV, personal statement, offer letter and Confirmation of Acceptance for Studies (CAS). They also sent me 20 questions to work through before my mock interview. With my UKVI interview approaching on 24 November, Tim contacted me personally on WhatsApp, even though it was a Sunday. During the mock interview, I had the chance to practise my answers aloud and received feedback on the points I needed to explain more clearly."),
+          p("Within four days of my UKVI interview, I received the news I had been hoping for. My student visa had been approved."),
+          p("After 20 years away from education, studying for a master’s degree in the UK had felt like a distant ambition. I am grateful to Tim and the WSA team for finding time for me when I needed their help. Thank you, Tim sir, and God bless you. 🙏"),
         ],
       }),
     ],

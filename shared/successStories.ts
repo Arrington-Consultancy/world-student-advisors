@@ -141,13 +141,16 @@ export interface PublicationRecord {
 }
 
 /**
- * The ten countries on Tim Hunt's Student Success Stories page (his design
- * of 11 November 2026), in his order. A country appears on the page only
+ * The countries on Tim Hunt's Student Success Stories page (his design of
+ * 11 November 2026, ten countries, with India added on 30 November 2026),
+ * in his order. A country appears on the page only
  * when at least one of its stories passes the gate.
  */
 export const SUCCESS_STORY_COUNTRIES = [
   { slug: "angola", name: "Angola", flagCode: "ao" },
   { slug: "ghana", name: "Ghana", flagCode: "gh" },
+  // Tim Hunt, 30 November 2026: India is new, at 03 between Ghana and Kenya.
+  { slug: "india", name: "India", flagCode: "in" },
   { slug: "kenya", name: "Kenya", flagCode: "ke" },
   { slug: "malawi", name: "Malawi", flagCode: "mw" },
   { slug: "nigeria", name: "Nigeria", flagCode: "ng" },

@@ -73,9 +73,9 @@ describe("the shipped store", () => {
   // channel it was not approved for.
   const RELEASE = new Date("2026-11-12T12:00:00Z");
 
-  it("holds Tim Hunt's twelve stories, each cleared for the website by the gate", () => {
-    expect(SUCCESS_STORIES).toHaveLength(12);
-    expect(publishableStories(SUCCESS_STORIES, "website", RELEASE)).toHaveLength(12);
+  it("holds Tim Hunt's thirteen stories, each cleared for the website by the gate", () => {
+    expect(SUCCESS_STORIES).toHaveLength(13);
+    expect(publishableStories(SUCCESS_STORIES, "website", RELEASE)).toHaveLength(13);
   });
 
   it("publishes none of them on social media or in print, which nobody approved", () => {
@@ -83,8 +83,10 @@ describe("the shipped store", () => {
     expect(publishableStories(SUCCESS_STORIES, "print", RELEASE)).toHaveLength(0);
   });
 
-  it("dates every approval 12 November 2026, so each release is traceable", () => {
-    for (const s of SUCCESS_STORIES) expect(s.consent.duration.from, s.id).toBe("2026-11-12");
+  it("dates every approval, so each release is traceable: 12 November 2026, and 2 December 2026 for the India story", () => {
+    for (const s of SUCCESS_STORIES) {
+      expect(s.consent.duration.from, s.id).toBe(s.id === "india-anita-bharti" ? "2026-12-02" : "2026-11-12");
+    }
   });
 });
 
