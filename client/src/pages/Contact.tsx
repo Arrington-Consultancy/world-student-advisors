@@ -113,7 +113,7 @@ const offices = [
     title: "Director for Angola",
     address: "Município da Ingombota, Edifício Escom, Rua Marechal Brós Tito, 35/37, 10.º Piso, Fração D, Luanda, Angola",
     phone: "+44 7512 055 433",
-    email: "beezapy@hotmail.com",
+    email: "pedro@worldstudentadvisors.com",
   },
   {
     country: "Cameroon",

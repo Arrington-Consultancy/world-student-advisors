@@ -109,6 +109,11 @@ export const VALID_CLIENT_ROUTES: readonly string[] = [
   "/speak-to-eldah",
   "/speak-to-eldah/thank-you",
   "/speak-to-claudia",
+  // Pedro Bezerra in English and Portuguese, Tim Hunt, 22 November 2026.
+  "/speak-to-pedro",
+  // Where Pedro's Pipedrive form sends a family after they submit it,
+  // noindex and unlinked like the other thank-you pages.
+  "/speak-to-pedro/thank-you",
   // Lamango, Cameroon, in French and English, 27 November 2026. A draft
   // until Tim Hunt supplies her content: noindex and unlinked, with its
   // thank-you page.
