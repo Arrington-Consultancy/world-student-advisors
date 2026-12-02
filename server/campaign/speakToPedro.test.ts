@@ -129,7 +129,7 @@ describe("what the page links to", () => {
     expect(PEDRO.phoneHref).toBe(`tel:${PEDRO.phone.replace(/ /g, "")}`);
   });
 
-  // Tim Hunt, 24 November 2026: "add an Angolan flag and add a second email".
+  // Tim Hunt, 24 November 2026: "add an Angolan flag".
   it("shows the Angolan flag beside the Angola line in each language column", () => {
     expect(ANGOLA_FLAG_SRC).toBe("/flags/ao.svg");
     expect(publicFile(ANGOLA_FLAG_SRC)).toBe(true);
@@ -142,12 +142,17 @@ describe("what the page links to", () => {
     expect(PAGE).not.toMatch(/\u{1F1E6}\u{1F1F4}/u);
   });
 
-  it("gives his WSA address as a second email, after the first, on his page and his thank-you page", () => {
-    expect(PEDRO.secondEmail).toBe("pedro@worldstudentadvisors.com");
-    expect(PEDRO.email).not.toBe(PEDRO.secondEmail);
+  // Tim Hunt, 1 December 2026: his WSA address works, so the personal one
+  // comes off the site, on his page and for the Angola office.
+  it("gives his WSA address and no personal one, on his page, his thank-you page, the Contact page and the team list", () => {
+    expect(PEDRO.email).toBe("pedro@worldstudentadvisors.com");
+    for (const src of [CONTACT, TEAM, PAGE]) {
+      expect(src).not.toMatch(/hotmail/i);
+    }
+    expect(TEAM).toContain(`email: "${PEDRO.email}"`);
     for (const file of ["client/src/pages/SpeakToPedro.tsx", "client/src/pages/SpeakToPedroThankYou.tsx"]) {
       const src = readFileSync(file, "utf8");
-      expect(src, file).toContain("[PEDRO.email, PEDRO.secondEmail].map");
+      expect(src, file).toContain("[PEDRO.email].map");
       expect(src, file).toContain("href={`mailto:${address}`}");
     }
   });
@@ -219,7 +224,7 @@ describe("Pedro's own thank-you page", () => {
     expect(code).toContain("href={PAGE_PATH}");
     expect(code).toContain("href={STORIES_PATHS.angola}");
     expect(code).toContain("href={PEDRO.phoneHref}");
-    expect(code).toContain("[PEDRO.email, PEDRO.secondEmail].map");
+    expect(code).toContain("[PEDRO.email].map");
     expect(code).not.toMatch(/eldah/i);
   });
 });

@@ -285,7 +285,7 @@ export const REGIONAL_REPRESENTATIVES: RegionalRepresentative[] = [
     role: "Director of Lusophone Countries",
     location: "Angola",
     region: "Angola",
-    email: "beezapy@hotmail.com",
+    email: "pedro@worldstudentadvisors.com",
     whatsapp: "+44 7512 055433",
     photo: "/manus-storage/pedro_bezerra_9d17852a.jpg",
     britishCouncil: false,

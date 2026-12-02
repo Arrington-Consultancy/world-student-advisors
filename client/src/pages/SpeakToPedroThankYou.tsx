@@ -69,7 +69,7 @@ export default function SpeakToPedroThankYou() {
               <Phone className="h-5 w-5" aria-hidden />
               {PEDRO.phone}
             </a>
-            {[PEDRO.email, PEDRO.secondEmail].map(address => (
+            {[PEDRO.email].map(address => (
               <a
                 key={address}
                 href={`mailto:${address}`}

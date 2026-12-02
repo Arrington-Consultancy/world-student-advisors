@@ -58,12 +58,11 @@ export const PEDRO = Object.freeze({
   name: "Pedro Bezerra",
   phone: "+44 7512 055 433",
   phoneHref: "tel:+447512055433",
-  email: "beezapy@hotmail.com",
   /**
-   * Tim Hunt, 24 November 2026: "add a second email". Shown after the first
-   * on Pedro's page and on his thank-you page.
+   * Tim Hunt, 1 December 2026: Pedro's WSA address is working, so his
+   * personal one comes off the site, here and for the Angola office.
    */
-  secondEmail: "pedro@worldstudentadvisors.com",
+  email: "pedro@worldstudentadvisors.com",
   photo: "/team/pedro-bezerra-portrait.jpg",
   photoWidth: 960,
   photoHeight: 960,
