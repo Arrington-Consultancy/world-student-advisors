@@ -97,14 +97,8 @@ export const VALID_CLIENT_ROUTES: readonly string[] = [
   // his Pipedrive form redirects; noindex, out of the sitemap, unlinked.
   "/speak-to-madalitso",
   "/speak-to-madalitso/thank-you",
-  // Speak to Gladys, the Ghana landing page on the same template, Tim Hunt's
-  // email of 24 October 2026. Published like Madalitso's. Its thank-you page
-  // is the address Tim gave for his Pipedrive form; noindex, out of the
-  // sitemap, unlinked.
-  "/speak-to-gladys",
-  "/speak-to-gladys-thank-you",
   // Speak to Eldah, the first Student Counsellor page, Tim Hunt's email of
-  // 12 November 2026. Published like Gladys's; its thank-you page is there
+  // 12 November 2026. Published like Madalitso's; its thank-you page is there
   // for her Pipedrive form to send the student to, noindex and unlinked.
   "/speak-to-eldah",
   "/speak-to-eldah/thank-you",

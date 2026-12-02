@@ -68,7 +68,7 @@ function completeStory(): SuccessStory {
 }
 
 describe("the shipped store", () => {
-  // Tim Hunt's twelve stories, released by Tom Arrington on 12 November 2026.
+  // Tim Hunt's stories, released by Tom Arrington on 12 November 2026.
   // Every one must pass the gate on its own record; none may reach any
   // channel it was not approved for.
   const RELEASE = new Date("2026-11-12T12:00:00Z");

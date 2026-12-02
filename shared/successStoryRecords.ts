@@ -1,7 +1,9 @@
 /**
- * Tim Hunt's twelve Student Success Stories, sent to Tom Arrington on
+ * Tim Hunt's Student Success Stories, sent to Tom Arrington on
  * 11 November 2026 with his page design (16_WEBSITE_AI/14_Student Success
- * Stories), in ten countries.
+ * Stories). He sent twelve, in ten countries. On Tom Arrington's
+ * instruction of 2 December 2026 the Ghana story was cut down to the part
+ * about the students, so Ghana stays on the page.
  *
  * RELEASE. Tom Arrington, 12 November 2026: "They have approved", for all
  * twelve, then "live". That is the recorded consent and the human release
@@ -162,29 +164,21 @@ export const STORY_CONTENT: Content[] = [
     ],
   },
   {
-    id: "ghana-gladys-aberystwyth",
-    name: "Gladys Banhu Naadi",
+    // Ghana stays on the page (Tom Arrington, 2 December 2026). This is the
+    // part of Tim Hunt's Ghana story that is about the students, in his
+    // words, with no member of staff named. The group photograph is left
+    // out: who is in it has not been confirmed. NEW WORDING, FOR TIM TO
+    // APPROVE before it goes live.
+    id: "ghana-students-aberystwyth",
+    name: "Ghanaian students at Aberystwyth University",
     countrySlug: "ghana",
     versions: [
       en({
-        title: "From Ghana to Wales: Gladys Meets Her Students at Aberystwyth",
+        title: "From Ghana to Wales: Ghanaian Students at Aberystwyth",
         byline: [],
         blocks: [
-          p("Meeting the Ghanaian students was a highlight of Gladys Banhu Naadi’s first visit to the UK. Together with Tim Hunt, WSA’s Managing Director, she met ten students she had helped place at Aberystwyth University. It was a wonderful meeting. The students were happy with their experience, particularly the free student accommodation included in their offers. For Gladys, seeing them settled and enjoying university life made the journey especially worthwhile."),
-          img("ghana/students-aberystwyth", "Ghanaian students at Aberystwyth University", 1200, 600),
-          p("In May 2026, Aberystwyth University hosted an agents’ conference attended by agents from around the world. World Student Advisors was represented by Tim Hunt, Managing Director, and Gladys Banhu Naadi, Director for Ghana."),
-          p("Gladys flew with Turkish Airlines from Accra via Istanbul to Birmingham Airport, before travelling by train to Aberystwyth, where Jack Latchford-Coates welcomed her on arrival. Tim drove from his hometown of Clevedon in North Somerset."),
-          p("Aberystwyth’s hospitality was second to none. Gladys and Tim enjoyed two excellent days exploring the university’s fantastic facilities and learning more about what it offers international students."),
-          p("On the final evening, the university hosted a farewell dinner. Gladys had quietly brought a surprise gift for Jack: a traditional Ghanaian smock, known as a fugu, with a matching cap. She presented it to him during the evening, and he wore it with pride, bringing a touch of Ghana to the celebrations in Wales."),
-          img(
-            "ghana/gladys-jack-tim",
-            "Gladys Banhu Naadi, Jack Latchford-Coates in a Ghanaian smock and cap, and Tim Hunt",
-            1200,
-            865,
-            "Pictured from left to right: Gladys Banhu Naadi, WSA’s Director for Ghana; Jack Latchford-Coates, Aberystwyth University’s Regional Manager for International Recruitment and Development; and Tim Hunt, WSA’s Managing Director.",
-          ),
-          p("Tim then drove Gladys back to Clevedon, where she stayed at the Walton Park Hotel. The following day, they visited the University of the West of England in Bristol. There was also time for Tim to show Gladys around his home region, the West Country, before driving her to Birmingham Airport for her flight home."),
-          p("Gladys returned to Ghana sporting a big smile, with first-hand experience of the universities and places she recommends to her students."),
+          p("In May 2026, Tim Hunt, WSA’s Managing Director, met ten Ghanaian students WSA had helped place at Aberystwyth University. It was a wonderful meeting. The students were happy with their experience, particularly the free student accommodation included in their offers."),
+          p("Aberystwyth’s hospitality was second to none, with fantastic facilities and a great deal to offer international students."),
         ],
       }),
     ],
