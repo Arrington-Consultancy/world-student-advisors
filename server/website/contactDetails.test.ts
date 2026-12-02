@@ -15,11 +15,17 @@ const portal = read("client/src/pages/Portal.tsx");
 describe("Gladys's WhatsApp is the one Tim gave on 24 October 2026, everywhere", () => {
   it("on /speak-to-gladys, the Contact page and Our Team", () => {
     expect(GLADYS_PAGE.advisor.whatsapp).toBe("+233 55 521 6156");
-    const ghana = contact.slice(contact.indexOf('country: "Ghana"'), contact.indexOf('country: "Angola"'));
-    expect(ghana).toContain('whatsapp: "+233 55 521 6156"');
     const gladys = REGIONAL_REPRESENTATIVES.find(p => p.name.startsWith("Gladys"))!;
     expect(gladys.whatsapp).toBe("+233 55 521 6156");
     expect(gladys.role).toBe("Director for Ghana");
+  });
+
+  // Tim Hunt, 2 December 2026: "Remove any reference to a Ghana Office."
+  // The address was a private one.
+  it("lists no Ghana Office, and not its address, on the Contact page, the footer or About", () => {
+    for (const src of [contact, footer, read("client/src/pages/About.tsx")]) {
+      expect(src).not.toMatch(/Ghana Office|GhanaOffice@|Afotey|East Legon/);
+    }
   });
 
   it("the old number has gone from the site", () => {

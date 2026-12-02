@@ -110,10 +110,6 @@ export default function Footer() {
                 <p>DSTV Complex, Along Akala Express Way, New Garage, Ibadan, Oyo State, Nigeria</p>
               </div>
               <div>
-                <p className="text-white/90 font-medium">Ghana Office</p>
-                <p>Afotey Osapesua Avenue, Adjiringanor, East Legon, Accra, Ghana</p>
-              </div>
-              <div>
                 <p className="text-white/90 font-medium">Angola Office</p>
                 <p>Município da Ingombota, Edifício Escom, Rua Marechal Brós Tito, 35/37, 10.º Piso, Fração D, Luanda, Angola</p>
               </div>
