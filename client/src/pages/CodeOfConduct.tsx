@@ -17,7 +17,7 @@ export default function CodeOfConduct() {
                 Code of Conduct
               </h1>
               <p className="text-muted-foreground text-sm">
-                Version 1.0 &middot; Last updated: January 2026 &middot; Next review: January 2027
+                Version 1.1 &middot; Last updated: December 2026 &middot; Next review: January 2027
               </p>
             </div>
           </ScrollReveal>
@@ -105,6 +105,25 @@ export default function CodeOfConduct() {
                       <li>Conduct themselves in a professional and respectful manner</li>
                       <li>Avoid behaviour that could bring WorldStudentAdvisors or its partners into disrepute</li>
                     </ul>
+                  </div>
+                  {/* Tim Hunt, 2 December 2026: state clearly that sub-contractors
+                      do not take money from students. The wording is for Tim to
+                      approve. */}
+                  <div>
+                    <h3 className="text-base font-semibold text-wsa-navy mb-2">4.5 Student Money</h3>
+                    <p className="mb-2">
+                      No individual acting for WorldStudentAdvisors may ask for, accept, or hold money from a student or a student's family. This applies to employees, consultants, contractors, overseas representatives, agents, sub-agents, referral partners, and any other third party.
+                    </p>
+                    <ul className="list-disc pl-6 space-y-1.5">
+                      <li>This covers every purpose, including tuition fees, deposits, accommodation, visa fees, flights, and service charges</li>
+                      <li>It covers every method, including cash, bank transfer, and mobile money, and every personal or business account</li>
+                      <li>Students pay tuition fees and deposits directly to the university or college, and other costs directly to the official provider</li>
+                      <li>Any charge made by WorldStudentAdvisors itself is agreed in writing in advance with the UK Head Office and is paid to WorldStudentAdvisors, never to an individual</li>
+                      <li>Anyone who is offered money by a student or a family must decline it and tell the UK Head Office the same day</li>
+                    </ul>
+                    <p className="mt-2">
+                      A breach of this clause ends the individual's relationship with WorldStudentAdvisors and may be reported to the relevant authorities.
+                    </p>
                   </div>
                 </div>
               </div>

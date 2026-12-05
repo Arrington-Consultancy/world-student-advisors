@@ -13,7 +13,7 @@ export default function Terms() {
                 Terms of Service
               </h1>
               <p className="text-muted-foreground">
-                Last updated: July 2026
+                Last updated: December 2026
               </p>
             </div>
           </ScrollReveal>
@@ -65,6 +65,14 @@ export default function Terms() {
                 <h2 className="text-2xl font-semibold text-wsa-navy mb-4">Fees and payments</h2>
                 <p className="text-[17px] text-muted-foreground leading-relaxed">
                   Initial consultations with WSA are provided at no cost. Any fees associated with our services will be clearly communicated to you before you commit. We will never charge hidden fees or pressure you into paying for services you do not need. Your counsellor will explain all costs transparently before any financial commitment is required.
+                </p>
+                {/* Tim Hunt, 2 December 2026: students must know never to pay
+                    an individual. The wording is for Tim to approve. */}
+                <p className="text-[17px] text-muted-foreground leading-relaxed mt-4">
+                  <strong className="text-wsa-navy">Never pay money to an individual.</strong> Nobody acting for WSA, including our representatives, agents and partners in any country, is allowed to ask for, accept or hold money from you or your family, for any reason. You pay tuition fees and deposits directly to your university or college. If anyone asks you to pay them, or to send money to a personal account, do not pay. Tell our UK Head Office straight away at{" "}
+                  <a href="mailto:UKHeadOffice@worldstudentadvisors.com" className="underline underline-offset-2 hover:text-wsa-navy">UKHeadOffice@worldstudentadvisors.com</a>{" "}
+                  or on WhatsApp at{" "}
+                  <a href="https://wa.me/447470689849" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-wsa-navy">+44 7470 689 849</a>.
                 </p>
               </div>
             </ScrollReveal>
