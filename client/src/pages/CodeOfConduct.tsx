@@ -118,11 +118,11 @@ export default function CodeOfConduct() {
                       <li>This covers every purpose, including tuition fees, deposits, accommodation, visa fees, flights, and service charges</li>
                       <li>It covers every method, including cash, bank transfer, and mobile money, and every personal or business account</li>
                       <li>Students pay tuition fees and deposits directly to the university or college, and other costs directly to the official provider</li>
-                      <li>Any charge made by WorldStudentAdvisors itself is agreed in writing in advance with the UK Head Office and is paid to WorldStudentAdvisors, never to an individual</li>
+                      <li>The only exception is a charge made by WorldStudentAdvisors itself. It is set out in a written invoice from the UK Head Office and is payable only to the WorldStudentAdvisors company account named on that invoice, never to an individual</li>
                       <li>Anyone who is offered money by a student or a family must decline it and tell the UK Head Office the same day</li>
                     </ul>
                     <p className="mt-2">
-                      A breach of this clause ends the individual's relationship with WorldStudentAdvisors and may be reported to the relevant authorities.
+                      Suspected breaches must be reported immediately to the UK Head Office and investigated promptly. Confirmed breaches may result in dismissal or termination of the contractual relationship and referral to relevant authorities.
                     </p>
                   </div>
                 </div>

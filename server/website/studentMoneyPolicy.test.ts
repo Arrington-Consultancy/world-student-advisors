@@ -30,10 +30,21 @@ describe("nobody acting for WSA takes money from a student", () => {
     }
     expect(clause).toContain("directly to the university or college");
     expect(clause).toContain("never to an individual");
+    // The one exception reads the same in both documents: a written Head
+    // Office invoice, payable only to the company account named on it.
+    expect(clause).toContain("written invoice from the UK Head Office");
+    // The consequence follows an investigation, as section 7 allows.
+    expect(clause).toContain("investigated promptly");
+    expect(clause).not.toContain("ends the individual's relationship");
   });
 
   it("tells students, in the Terms, never to pay an individual and who to tell", () => {
     expect(terms).toContain("Never pay money to an individual.");
+    expect(terms).toContain("written invoice from our UK Head Office");
+    // And what to do if the money has already gone.
+    expect(terms).toContain(
+      "If you have already paid an individual or an unauthorised account"
+    );
     expect(terms).toContain("mailto:UKHeadOffice@worldstudentadvisors.com");
     expect(terms).toContain("https://wa.me/447470689849");
   });
