@@ -274,7 +274,10 @@ export default function SpeakToWinnie() {
                 className="border-t-2 border-emerald-300 pt-4"
               >
                 <h3 className="text-base font-semibold text-emerald-300 sm:text-[17px]">
-                  <span className="mr-2">{String(i + 1).padStart(2, "0")}</span>
+                  {/* A real space, so a screen reader says "01 Plan". */}
+                  <span className="mr-1">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>{" "}
                   {step.title}
                 </h3>
                 <p className="mt-2 text-base leading-relaxed text-white/90">
