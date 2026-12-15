@@ -161,13 +161,16 @@ export default function SpeakToWinnie() {
           className={`${WRAP} grid items-center gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14 lg:py-14`}
         >
           <div className="min-w-0">
-            <p className={`flex items-center gap-2.5 ${EYEBROW}`}>
+            {/* Tim Hunt, 15 December 2026: "can you add a Kenya flag". His
+                mock-up's flag was there but too small to notice, so it is
+                now the size it is on Juliet's and Madalitso's pages. */}
+            <p className={`flex items-center gap-3 ${EYEBROW}`}>
               <img
                 src={KENYA_FLAG_SRC}
                 alt=""
-                width={24}
-                height={18}
-                className="h-[0.9rem] w-6 shrink-0 rounded-[2px] border border-black/10 object-cover"
+                width={40}
+                height={30}
+                className="h-[1.875rem] w-10 shrink-0 rounded-[3px] border border-black/10 object-cover"
               />
               {c.hero.eyebrow}
             </p>

@@ -157,6 +157,11 @@ describe("her details and the pictures", () => {
     expect(PAGE).toContain("src={BOOKS.src}");
     expect(PAGE).toContain("src={ELDAH_PHOTO.src}");
     expect(PAGE).toContain("src={KENYA_FLAG_SRC}");
+    // Tim Hunt, 15 December 2026: "can you add a Kenya flag". It was on the
+    // page but too small to notice, so it is the size Juliet's page uses.
+    const flag = PAGE.slice(PAGE.indexOf("src={KENYA_FLAG_SRC}")).slice(0, 220);
+    expect(flag).toContain("width={40}");
+    expect(flag).toContain("height={30}");
   });
 
   it("gives no contact details for Eldah: Winnie is the contact until the student goes ahead", () => {
