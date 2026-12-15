@@ -113,6 +113,11 @@ export const VALID_CLIENT_ROUTES: readonly string[] = [
   // thank-you page.
   "/speak-to-lamango",
   "/speak-to-lamango/thank-you",
+  // Winnie Kamuya, Kenya, to Tim Hunt's mock-up of 15 December 2026. A
+  // draft until Tim confirms she has agreed: noindex and unlinked, with its
+  // thank-you page.
+  "/speak-to-winnie",
+  "/speak-to-winnie/thank-you",
   "/speak-to-glenice",
   "/speak-to-glenice/thank-you",
   "/speak-to-manet",

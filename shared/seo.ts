@@ -242,6 +242,15 @@ export const SEO_MAP: Record<string, SeoEntry> = {
     title: "Merci | Thank you, your details are with Lamango | World Student Advisors",
     description: "Merci. Lamango vous contactera très bientôt. Thank you for sending your details. Lamango will be in touch with you shortly.",
   },
+  "/speak-to-winnie": {
+    title: "Speak to Winnie in Kenya | World Student Advisors",
+    description:
+      "Winnie Kamuya is WSA's Director of Kenya. Tell her about your plans, your qualifications and your budget for free advice on studying abroad or online, with Eldah Therone as your WSA Student Counsellor when you apply.",
+  },
+  "/speak-to-winnie/thank-you": {
+    title: "Thank you, your details are with Winnie | World Student Advisors",
+    description: "Thank you for sending your details. Winnie will be in touch with you shortly.",
+  },
   "/speak-to-manet/thank-you": {
     title: "Thank you, your details are with Manet | World Student Advisors",
     description: "Thank you for sending your details. Manet will be in touch with you shortly.",
@@ -319,7 +328,7 @@ export const NOINDEX_PATH_PREFIXES = ["/portal", "/staff-portal"];
 // Malawi Pipedrive form (16 October 2026), private in the same way as
 // Juliet's. /speak-to-madalitso itself is published from the start: Tim
 // supplied the finished content, form and photographs together.
-export const NOINDEX_PATHS = new Set(["/404", "/speak-to-juliet/thank-you", "/sarkin-fulani-future-leaders", "/speak-to-madalitso/thank-you", "/speak-to-eldah/thank-you", "/contact/thank-you", "/speak-to-glenice/thank-you", "/speak-to-manet/thank-you", "/speak-to-pedro/thank-you", "/speak-to-lamango", "/speak-to-lamango/thank-you"]);
+export const NOINDEX_PATHS = new Set(["/404", "/speak-to-juliet/thank-you", "/sarkin-fulani-future-leaders", "/speak-to-madalitso/thank-you", "/speak-to-eldah/thank-you", "/contact/thank-you", "/speak-to-glenice/thank-you", "/speak-to-manet/thank-you", "/speak-to-pedro/thank-you", "/speak-to-lamango", "/speak-to-lamango/thank-you", "/speak-to-winnie", "/speak-to-winnie/thank-you"]);
 
 export function getCanonicalPath(path: string): string {
   return CANONICAL_PATHS[path] ?? path;

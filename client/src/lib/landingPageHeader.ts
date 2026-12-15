@@ -33,6 +33,10 @@ export const LOGO_ONLY_HEADER_PAGES = Object.freeze([
   "/speak-to-pedro",
   // Logo and language switch, no menu (Tom Arrington, 27 November 2026).
   "/speak-to-lamango",
+  // Tim Hunt's mock-up of 15 December 2026 shows three links in the top
+  // bar. The logo alone is kept, as his instruction above asks of every
+  // personal landing page, until he says he wants the links.
+  "/speak-to-winnie",
 ] as const);
 
 export function showsLogoOnlyHeader(location: string): boolean {
