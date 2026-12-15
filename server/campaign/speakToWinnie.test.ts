@@ -15,6 +15,7 @@ import {
   allRenderedCopy,
 } from "../../client/src/lib/speakToWinnie";
 import { showsLogoOnlyHeader } from "../../client/src/lib/landingPageHeader";
+import { REGIONAL_REPRESENTATIVES } from "../../client/src/lib/team";
 import { isValidClientRoute } from "../../shared/routes";
 import { ALL_PRERENDER_ROUTES } from "../../shared/prerenderRoutes";
 import { getSeoForPath, shouldNoindex } from "../../shared/seo";
@@ -135,7 +136,7 @@ describe("the wording of his mock-up", () => {
 });
 
 describe("her details and the pictures", () => {
-  it("are the ones in his mock-up", () => {
+  it("are the ones Tim gives", () => {
     expect(WINNIE.name).toBe("Winnie Kamuya");
     expect(WINNIE.role).toBe("Director of Kenya, World Student Advisors");
     expect(WINNIE.phone).toBe("+254 723 507 357");
@@ -143,7 +144,15 @@ describe("her details and the pictures", () => {
     expect(WINNIE.whatsappHref).toBe(
       `https://wa.me/${WINNIE.phone.replace(/\D/g, "")}`
     );
-    expect(WINNIE.email).toBe("winnie@worldstudentadvisors.com");
+    // Not the .com address his mock-up printed: his emails to her of 15
+    // December 2026 use .co.uk and say her leads are sent there.
+    expect(WINNIE.email).toBe("winnie@worldstudentadvisors.co.uk");
+  });
+
+  it("carries the same title in the site's team records (Tim Hunt, 15 December 2026)", () => {
+    const record = REGIONAL_REPRESENTATIVES.find(p => p.name === WINNIE.name);
+    expect(record?.role).toBe("Director of Kenya");
+    expect(WINNIE.role.startsWith(record!.role)).toBe(true);
   });
 
   it("are on the site: her portrait, the book covers, Eldah's portrait and the Kenyan flag", () => {

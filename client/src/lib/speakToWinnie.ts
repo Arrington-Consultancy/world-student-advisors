@@ -48,14 +48,19 @@ export const FORM_ANCHOR = "enquiry";
 
 export const SUCCESS_STORIES_PATH = "/student-success-stories";
 
-/** Her details, as Tim gives them in his mock-up. */
+/**
+ * Her details, as Tim gives them in his mock-up, except the email address.
+ * The mock-up printed it ending .com. Tim's own emails to her of 15 December
+ * 2026 go to the .co.uk address and say that is where her leads are sent,
+ * as Madalitso's and Babatunde's are, so the page shows that one.
+ */
 export const WINNIE = Object.freeze({
   name: "Winnie Kamuya",
   role: "Director of Kenya, World Student Advisors",
   phone: "+254 723 507 357",
   phoneHref: "tel:+254723507357",
   whatsappHref: "https://wa.me/254723507357",
-  email: "winnie@worldstudentadvisors.com",
+  email: "winnie@worldstudentadvisors.co.uk",
 });
 
 /** The set the country pages use, so the flag shows on every device. */
