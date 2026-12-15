@@ -290,7 +290,9 @@ export const REGIONAL_REPRESENTATIVES: RegionalRepresentative[] = [
   },
   {
     name: "Winnie Kamuya",
-    role: "Higher Education Consultant",
+    // Tim Hunt, 15 December 2026: her title is Director of Kenya, as on
+    // /speak-to-winnie.
+    role: "Director of Kenya",
     location: "Kenya",
     region: "Kenya",
     email: "",
