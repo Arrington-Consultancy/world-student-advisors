@@ -23,8 +23,9 @@ import { getSeoForPath, shouldNoindex } from "../../shared/seo";
  * Speak to Winnie, the Kenya page, built on 15 December 2026 to Tim Hunt's
  * mock-up of that day. What these hold: the form is his, exactly; the
  * wording is the mock-up's; her details are the ones he gives; she has her
- * own thank-you page; and the page stays out of search until Tim confirms
- * that Winnie has agreed to it.
+ * own thank-you page; and the page is published, since Winnie has approved
+ * it (Tom Arrington, 15 December 2026), while its thank-you page stays out
+ * of search.
  */
 
 const PAGE = readFileSync("client/src/pages/SpeakToWinnie.tsx", "utf8");
@@ -178,17 +179,28 @@ describe("how the two lists behave", () => {
   });
 });
 
-describe("a draft with its own thank-you page", () => {
-  it("is routed with the logo-only header, and kept out of search until Tim confirms Winnie has agreed", () => {
+describe("a published page with its own thank-you page", () => {
+  it("routes both with the logo-only header", () => {
     for (const path of [PAGE_PATH, THANK_YOU_PATH]) {
       expect(isValidClientRoute(path), path).toBe(true);
       expect(APP, path).toContain(`<Route path={"${path}"}`);
-      expect(shouldNoindex(path), path).toBe(true);
-      expect(ALL_PRERENDER_ROUTES, path).not.toContain(path);
-      expect(SITEMAP, path).not.toContain(path);
       expect(showsLogoOnlyHeader(path), path).toBe(true);
       expect(getSeoForPath(path).title, path).toContain("Winnie");
     }
+  });
+
+  it("is open to search, in the sitemap and prerendered, now that Winnie has approved it", () => {
+    expect(shouldNoindex(PAGE_PATH)).toBe(false);
+    expect(ALL_PRERENDER_ROUTES).toContain(PAGE_PATH);
+    expect(SITEMAP).toContain(
+      `<loc>https://www.worldstudentadvisors.com${PAGE_PATH}</loc>`
+    );
+  });
+
+  it("keeps the thank-you page out of search, the sitemap and the prerender list", () => {
+    expect(shouldNoindex(THANK_YOU_PATH)).toBe(true);
+    expect(ALL_PRERENDER_ROUTES).not.toContain(THANK_YOU_PATH);
+    expect(SITEMAP).not.toContain(THANK_YOU_PATH);
   });
 
   it("thanks the student, names Winnie and nobody else, and captures nothing", () => {

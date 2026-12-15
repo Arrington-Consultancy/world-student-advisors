@@ -22,10 +22,12 @@
  *  - The line under the form about where details go is the one every other
  *    form on the site carries.
  *
- * A DRAFT until Tim confirms Winnie has agreed (his email of 14 December
- * 2026: "Don't do anything with this LP until Winnie agrees and I create her
- * form"; the form followed on 15 December). So it is noindex, out of the
- * sitemap and the prerender list, and linked from nowhere (shared/seo.ts).
+ * PUBLISHED. Tim's email of 14 December 2026 asked for nothing to be done
+ * "until Winnie agrees and I create her form". The form followed on 15
+ * December, and Tom Arrington confirmed the same day that Winnie has
+ * approved the page. So it is open to search engines, in the sitemap and
+ * prerendered, like the other representatives' pages. Its thank-you page
+ * stays noindex and unlinked, as every thank-you page is.
  *
  * As on every landing page, the enquiry form is Pipedrive's own, embedded by
  * Pipedrive's loader. A submission goes from the visitor's browser to

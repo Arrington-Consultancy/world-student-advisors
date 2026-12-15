@@ -328,7 +328,7 @@ export const NOINDEX_PATH_PREFIXES = ["/portal", "/staff-portal"];
 // Malawi Pipedrive form (16 October 2026), private in the same way as
 // Juliet's. /speak-to-madalitso itself is published from the start: Tim
 // supplied the finished content, form and photographs together.
-export const NOINDEX_PATHS = new Set(["/404", "/speak-to-juliet/thank-you", "/sarkin-fulani-future-leaders", "/speak-to-madalitso/thank-you", "/speak-to-eldah/thank-you", "/contact/thank-you", "/speak-to-glenice/thank-you", "/speak-to-manet/thank-you", "/speak-to-pedro/thank-you", "/speak-to-lamango", "/speak-to-lamango/thank-you", "/speak-to-winnie", "/speak-to-winnie/thank-you"]);
+export const NOINDEX_PATHS = new Set(["/404", "/speak-to-juliet/thank-you", "/sarkin-fulani-future-leaders", "/speak-to-madalitso/thank-you", "/speak-to-eldah/thank-you", "/contact/thank-you", "/speak-to-glenice/thank-you", "/speak-to-manet/thank-you", "/speak-to-pedro/thank-you", "/speak-to-lamango", "/speak-to-lamango/thank-you", "/speak-to-winnie/thank-you"]);
 
 export function getCanonicalPath(path: string): string {
   return CANONICAL_PATHS[path] ?? path;

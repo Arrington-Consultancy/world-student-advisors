@@ -158,7 +158,7 @@ function Router() {
       {/* Lamango, Cameroon, in French and English. A draft: see client/src/lib/speakToLamango.ts. */}
       <Route path={"/speak-to-lamango"} component={SpeakToLamango} />
       <Route path={"/speak-to-lamango/thank-you"} component={SpeakToLamangoThankYou} />
-      {/* Winnie Kamuya, Kenya, to Tim Hunt's mock-up of 15 December 2026. A draft: see client/src/lib/speakToWinnie.ts. */}
+      {/* Winnie Kamuya, Kenya, to Tim Hunt's mock-up of 15 December 2026. See client/src/lib/speakToWinnie.ts. */}
       <Route path={"/speak-to-winnie"} component={SpeakToWinnie} />
       <Route path={"/speak-to-winnie/thank-you"} component={SpeakToWinnieThankYou} />
       <Route path={"/speak-to-glenice"} component={SpeakToGlenice} />
