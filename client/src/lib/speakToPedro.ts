@@ -36,6 +36,40 @@
  *
  * CONTACT DETAILS. Pedro's number and email are the ones the Our Team and
  * Contact pages already publish, and the ones the mock-up shows.
+ *
+ * REVISED 16 DECEMBER 2026. Tim Hunt to Pedro, copied to Tom Arrington,
+ * "Pedro revised Landing Page": "Here is a visual for your LP." His design
+ * is Pedro_Full_Landing_Page.html, with seven pictures, in the folder "Tom
+ * update 16 December 2026". Tom Arrington asked for it to be built on
+ * 17 December 2026. What it adds, every line of it Tim's in both languages:
+ *  - "Thinking about studying abroad or online?" under the introduction.
+ *  - "Important information about funding": the advice is free, the family
+ *    pays the tuition fees and living expenses, and WSA does not offer full
+ *    scholarships. The free line used to sit in the introduction; it lives
+ *    here now, in Tim's new wording.
+ *  - "What would you like to study?": six kinds of course, each with a
+ *    picture.
+ *  - "Study Online from Angola", which the funding notice points to.
+ *  - A new lead-in above the form, "Ready to discuss your study plans?".
+ *  - A WhatsApp link beside Pedro's number.
+ * The order is now his: introduction, courses, online study, how we help,
+ * destinations, stories, podcast, Eldah, form.
+ *
+ * WHERE THIS PAGE DELIBERATELY DIFFERS FROM THE 16 DECEMBER DESIGN:
+ *  - The design is a single file that cannot play anything, so its podcast
+ *    box links to the library ("Find WSA 039 in the podcast library"). This
+ *    page already plays WSA 039 in place, so it keeps "Listen in English".
+ *  - The design's form is a preview ("Preview only. No details will be
+ *    sent."). The page keeps Pedro's real Pipedrive form, exactly as Tim
+ *    supplies it. The questions belong to that form and are Tim's to change
+ *    in Pipedrive.
+ *  - "Director-Geral" keeps its hyphen and the privacy line under the form
+ *    keeps the site's wording, both as noted above.
+ *  - The flag is the picture file added on 24 November 2026, not the
+ *    design's emoji, which does not show on Windows.
+ *  - The seven pictures sit in links that a screen reader and the Tab key
+ *    skip, because the heading or button beside each one is the same link
+ *    with words on it. They carry no alternative text for the same reason.
  */
 
 export const PAGE_PATH = "/speak-to-pedro";
@@ -63,9 +97,42 @@ export const PEDRO = Object.freeze({
    * personal one comes off the site, here and for the Angola office.
    */
   email: "pedro@worldstudentadvisors.com",
+  /**
+   * Tim Hunt's design of 16 December 2026 puts "WhatsApp" between the number
+   * and the email. It is the same number, which the Our Team list already
+   * gives as his WhatsApp.
+   */
+  whatsappHref: "https://wa.me/447512055433",
   photo: "/team/pedro-bezerra-portrait.jpg",
   photoWidth: 960,
   photoHeight: 960,
+});
+
+/** The same word in both languages, as the design has it. */
+export const WHATSAPP_LABEL = "WhatsApp";
+
+/** Where the funding notice sends a family who cannot pay to study abroad. */
+export const ONLINE_ID = "online";
+
+/**
+ * Tim Hunt's seven pictures of 16 December 2026 (01_English.jpg to
+ * 07_Online.jpg), resized from 1080 to 800 pixels square for the web. The
+ * first six are the course cards, in the order of COPY[l].study.cards; the
+ * seventh is "Study Online from Angola".
+ */
+const PICTURE_SIZE = 800;
+export const STUDY_PICTURES: readonly string[] = Object.freeze([
+  "/images/pedro/english-language-courses.jpg",
+  "/images/pedro/masters-programmes.jpg",
+  "/images/pedro/summer-schools-sports-camps.jpg",
+  "/images/pedro/foundation-undergraduate.jpg",
+  "/images/pedro/medical-foundation.jpg",
+  "/images/pedro/boarding-schools-football.jpg",
+]);
+export const ONLINE_PICTURE = "/images/pedro/online-study-angola.jpg";
+export const PICTURE = Object.freeze({
+  width: PICTURE_SIZE,
+  height: PICTURE_SIZE,
 });
 
 /**
@@ -105,9 +172,34 @@ export interface PedroCopy {
     headline: string;
     role: string;
     intro: readonly string[];
-    freeLine: string;
-    cta: string;
     photoAlt: string;
+  };
+  /** Tim Hunt, 16 December 2026: who the page is for, under the introduction. */
+  thinking: { heading: string; body: string };
+  /**
+   * Tim Hunt, 16 December 2026: "Important information about funding". The
+   * last sentence is in three parts because its middle words are the link to
+   * the online study section.
+   */
+  funding: {
+    heading: string;
+    free: string;
+    responsibility: string;
+    noFullScholarships: string;
+    online: { before: string; link: string; after: string };
+  };
+  /** The green button under the funding notice. It goes to the form. */
+  registerCta: string;
+  /** Six cards, in the order of STUDY_PICTURES. */
+  study: {
+    heading: string;
+    cards: ReadonlyArray<{ title: string; body: string }>;
+  };
+  online: {
+    heading: string;
+    lead: string;
+    paragraphs: readonly string[];
+    cta: string;
   };
   help: {
     heading: string;
@@ -122,7 +214,7 @@ export interface PedroCopy {
     allLink: string;
   };
   eldah: { heading: string; role: string; body: string; photoAlt: string };
-  form: { heading: string; supporting: string; privacy: string };
+  form: { heading: string; intro: readonly string[]; privacy: string };
   contactLabel: string;
   /** The page a family sees after sending the form. Wording follows the other thank-you pages. */
   thankYou: { headline: string; body: string; back: string };
@@ -140,10 +232,65 @@ export const COPY: Readonly<Record<Lang, PedroCopy>> = Object.freeze({
         "I’m Pedro Bezerra. I was born in Angola, am a British citizen and live in the UK. I speak English and Portuguese fluently.",
         "I studied Business Management as an undergraduate and Digital Marketing at master’s level, both at Coventry University in England.",
       ],
-      freeLine: "Our advice and university application support are free.",
-      cta: "Register your interest",
       photoAlt:
         "Pedro Bezerra, Director for Portuguese-speaking Countries at World Student Advisors",
+    },
+    thinking: {
+      heading: "Thinking about studying abroad or online?",
+      body: "Whether you are a parent planning your child’s education, a school leaver or a graduate looking to advance your career, I can help you explore international education opportunities that match your qualifications, ambitions and budget.",
+    },
+    funding: {
+      heading: "Important information about funding",
+      free: "Our advice and application support are free.",
+      responsibility:
+        "Students and their families are responsible for tuition fees and living expenses.",
+      noFullScholarships: "WSA does not offer full scholarships.",
+      online: {
+        before:
+          "If studying abroad is beyond your current budget, ask me about ",
+        link: "online study",
+        after: ".",
+      },
+    },
+    registerCta: "Register your interest",
+    study: {
+      heading: "What would you like to study?",
+      cards: [
+        {
+          title: "English Language Courses",
+          body: "Improve your English for academic, professional or personal development. Courses are available for 3, 6, 9 or 12 months.",
+        },
+        {
+          title: "Master’s and Pre-Master’s Programmes",
+          body: "Advance your career with an international master’s degree. Academic preparation and additional English language support are available where required.",
+        },
+        {
+          title: "UK Summer Schools and Sports Camps",
+          body: "An opportunity for boys and girls aged 12 to 17 to improve their English, enjoy sporting activities, develop independence and make international friendships.",
+        },
+        {
+          title: "Foundation and Undergraduate Programmes",
+          body: "Explore direct entry to an undergraduate degree or a university foundation programme with academic and English language preparation.",
+        },
+        {
+          title: "Medical Foundation Programmes",
+          body: "Prepare for an application to study medicine through a foundation programme combining science subjects, academic skills and English language development. Progression to medicine is subject to meeting the relevant admission requirements.",
+        },
+        {
+          title: "UK Boarding Schools with Football",
+          body: "Combine a British boarding school education with structured football training, personal development and preparation for university.",
+        },
+      ],
+    },
+    online: {
+      heading: "Study Online from Angola",
+      lead: "An international education without leaving home.",
+      paragraphs: [
+        "Would you like to gain an international qualification whilst continuing to work and live in Angola?",
+        "Online study can provide a more affordable and flexible alternative to studying overseas, without the additional expense of international travel and overseas accommodation.",
+        "Speak to Pedro about available courses, entry requirements, tuition fees and payment arrangements.",
+      ],
+      cta: "Explore Online Study",
     },
     help: {
       heading: "How we can help you",
@@ -195,8 +342,11 @@ export const COPY: Readonly<Record<Lang, PedroCopy>> = Object.freeze({
       photoAlt: "Eldah Therone, WSA Student Counsellor",
     },
     form: {
-      heading: "Prefer Pedro to contact you?",
-      supporting: "Tell us what you’d like to study.",
+      heading: "Ready to discuss your study plans?",
+      intro: [
+        "Tell me a little about your educational background, what you would like to study, your preferred destination and how you intend to finance your education.",
+        "This will help me recommend realistic opportunities that suit your circumstances and budget.",
+      ],
       privacy:
         "Your details go to WSA’s student records system so that Pedro can contact you.",
     },
@@ -218,11 +368,65 @@ export const COPY: Readonly<Record<Lang, PedroCopy>> = Object.freeze({
         "Sou Pedro Bezerra. Nasci em Angola, tenho cidadania britânica e vivo no Reino Unido. Falo português e inglês fluentemente.",
         "Concluí a licenciatura em Gestão de Empresas e o mestrado em Marketing Digital na Universidade de Coventry, em Inglaterra.",
       ],
-      freeLine:
-        "O nosso aconselhamento e apoio às candidaturas universitárias são gratuitos.",
-      cta: "Registe o seu interesse",
       photoAlt:
         "Pedro Bezerra, Director para os Países Lusófonos na World Student Advisors",
+    },
+    thinking: {
+      heading: "Está a pensar estudar no estrangeiro ou online?",
+      body: "Quer seja um pai ou uma mãe a planear a educação do seu filho, um finalista do ensino secundário ou um licenciado que pretende progredir na carreira, posso ajudar a encontrar oportunidades de educação internacional adequadas às suas qualificações, ambições e orçamento.",
+    },
+    funding: {
+      heading: "Informação importante sobre o financiamento dos estudos",
+      free: "O nosso aconselhamento e apoio às candidaturas são gratuitos.",
+      responsibility:
+        "Os estudantes e as suas famílias são responsáveis pelo pagamento das propinas e das despesas de subsistência.",
+      noFullScholarships: "A WSA não oferece bolsas de estudo integrais.",
+      online: {
+        before:
+          "Se estudar no estrangeiro estiver fora do seu orçamento actual, fale comigo sobre a ",
+        link: "formação online",
+        after: ".",
+      },
+    },
+    registerCta: "Registe o seu interesse",
+    study: {
+      heading: "O que gostaria de estudar?",
+      cards: [
+        {
+          title: "Cursos de Inglês no Estrangeiro",
+          body: "Melhore o seu inglês para fins académicos, profissionais ou pessoais. Estão disponíveis cursos de 3, 6, 9 ou 12 meses.",
+        },
+        {
+          title: "Mestrados e Programas de Preparação para Mestrados",
+          body: "Desenvolva a sua carreira com um mestrado internacional. Estão disponíveis programas de preparação académica e apoio adicional em inglês, quando necessário.",
+        },
+        {
+          title: "Escolas de Verão e Campos Desportivos no Reino Unido",
+          body: "Uma oportunidade para rapazes e raparigas dos 12 aos 17 anos melhorarem o seu inglês, praticarem desporto, desenvolverem a sua autonomia e fazerem amizades internacionais.",
+        },
+        {
+          title: "Cursos Preparatórios Universitários e Licenciaturas",
+          body: "Explore a possibilidade de ingresso directo numa licenciatura ou num curso preparatório universitário com preparação académica e formação em inglês.",
+        },
+        {
+          title: "Programas de Preparação para Medicina",
+          body: "Prepare a sua candidatura ao curso de Medicina através de um programa que combina disciplinas científicas, competências académicas e formação em inglês. O ingresso em Medicina está sujeito ao cumprimento dos respectivos requisitos de admissão.",
+        },
+        {
+          title: "Internatos no Reino Unido com Futebol",
+          body: "Combine uma educação num internato britânico com treino estruturado de futebol, desenvolvimento pessoal e preparação para a universidade.",
+        },
+      ],
+    },
+    online: {
+      heading: "Estude Online a partir de Angola",
+      lead: "Uma educação internacional sem sair de casa.",
+      paragraphs: [
+        "Gostaria de obter uma qualificação internacional enquanto continua a trabalhar e a viver em Angola?",
+        "A formação online pode proporcionar uma alternativa mais económica e flexível aos estudos no estrangeiro, evitando os custos adicionais das viagens internacionais e do alojamento no estrangeiro.",
+        "Fale com o Pedro sobre os cursos disponíveis, requisitos de admissão, propinas e modalidades de pagamento.",
+      ],
+      cta: "Explore as Opções de Formação Online",
     },
     help: {
       heading: "Como podemos ajudar",
@@ -274,8 +478,11 @@ export const COPY: Readonly<Record<Lang, PedroCopy>> = Object.freeze({
       photoAlt: "Eldah Therone, orientadora de estudos da WSA",
     },
     form: {
-      heading: "Prefere que o Pedro entre em contacto consigo?",
-      supporting: "Diga-nos o que gostaria de estudar.",
+      heading: "Está pronto para conversar sobre os seus planos de estudo?",
+      intro: [
+        "Fale-me um pouco sobre a sua formação académica, o que gostaria de estudar, o seu destino preferido e como pretende financiar os seus estudos.",
+        "Estas informações vão ajudar-me a recomendar oportunidades realistas e adequadas às suas circunstâncias e ao seu orçamento.",
+      ],
       privacy:
         "Os seus dados ficam no sistema de registo de estudantes da WSA, para que o Pedro possa contactá-lo.",
     },
@@ -296,6 +503,21 @@ export function allRenderedCopy(): string {
       return [
         c.switchLabel,
         ...Object.values(c.hero).flat(),
+        ...Object.values(c.thinking),
+        c.funding.heading,
+        c.funding.free,
+        c.funding.responsibility,
+        c.funding.noFullScholarships,
+        // As a family reads it: one sentence, with the link's words inside.
+        Object.values(c.funding.online).join(""),
+        c.registerCta,
+        c.study.heading,
+        ...c.study.cards.flatMap(card => [card.title, card.body]),
+        c.online.heading,
+        c.online.lead,
+        ...c.online.paragraphs,
+        c.online.cta,
+        WHATSAPP_LABEL,
         c.help.heading,
         ...c.help.items.flatMap(i => [i.title, i.body]),
         c.destinations.heading,
@@ -303,7 +525,9 @@ export function allRenderedCopy(): string {
         ...Object.values(c.podcast),
         ...Object.values(c.stories),
         ...Object.values(c.eldah),
-        ...Object.values(c.form),
+        c.form.heading,
+        ...c.form.intro,
+        c.form.privacy,
         c.contactLabel,
         ...Object.values(c.thankYou),
       ];
