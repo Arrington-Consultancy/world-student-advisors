@@ -839,9 +839,11 @@ export default function Contact() {
                 <h2 className="text-xl font-semibold text-wsa-navy mb-8 pb-3 border-b border-border/40">
                   Start Your Application
                 </h2>
-                {/* Tim Hunt's Pipedrive Website Registration Form (14 November
-                    2026), which every "Start Your Application" button leads
-                    to. A campaign hand-off keeps the website's own form. */}
+                {/* Tim Hunt's Pipedrive Website Registration Form, which every
+                    "Start Your Application" button leads to: his revised
+                    form of 20 December 2026, in place of the original of 14
+                    November. A campaign hand-off keeps the website's own
+                    form. */}
                 {campaignHandoff ? (
                   <StudentForm />
                 ) : (

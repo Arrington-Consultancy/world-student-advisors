@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync } from "fs";
 import path from "path";
 import {
   FIRST_CONTACT,
+  ORIGINAL_REGISTRATION_FORM_URL,
   REGISTRATION_FORM_URL,
   REGISTRATION_THANK_YOU,
   REGISTRATION_THANK_YOU_PATH,
@@ -11,6 +12,8 @@ import {
 import { isValidClientRoute } from "../../shared/routes";
 import { ALL_PRERENDER_ROUTES } from "../../shared/prerenderRoutes";
 import { SEO_MAP, shouldNoindex } from "../../shared/seo";
+import { PIPEDRIVE_LOADER_SRC } from "../../client/src/lib/advisorLandingPage";
+import { CLAUDIA_PAGE } from "../../client/src/lib/speakToClaudia";
 
 /**
  * Tim Hunt's Pipedrive Website Registration Form (14 November 2026). What
@@ -19,12 +22,19 @@ import { SEO_MAP, shouldNoindex } from "../../shared/seo";
  * the website's own form; the page no longer promises a Student Portal
  * account; /contact/thank-you reports the site's one Google Ads conversion
  * once per arrival, and is private.
+ *
+ * Since 20 December 2026 the form is his revised one, on /contact and on
+ * Claudia's page, the two places he named. The original stays in the code
+ * as the backup he asked for, and stays on the Nigeria page, which he did
+ * not name.
  */
 
 const CONTACT = readFileSync("client/src/pages/Contact.tsx", "utf8");
 const THANK_YOU_PAGE = readFileSync("client/src/pages/ContactThankYou.tsx", "utf8");
 const SITEMAP = readFileSync("client/public/sitemap.xml", "utf8");
 const APP = readFileSync("client/src/App.tsx", "utf8");
+const MAIN = readFileSync("client/src/main.tsx", "utf8");
+const NIGERIA = readFileSync("client/src/pages/NigeriaPostgraduate.tsx", "utf8");
 
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:])\/\/.*$/gm, "$1");
 
@@ -40,10 +50,12 @@ afterEach(() => {
 });
 
 describe("Tim's form", () => {
-  it("is the one he sent, exactly", () => {
+  it("is the revised one he sent on 20 December 2026, exactly", () => {
     expect(REGISTRATION_FORM_URL).toBe(
-      "https://webforms.pipedrive.com/f/ctvQhNxYDb7IJn9tWaOdddYbPkg4UqRGmkTf7T91AfKENzMr8pOcVbBKsWgerujteP",
+      "https://webforms.pipedrive.com/f/6FCGCDPyHvrRVv46h4R7PYk50MMABsPCxZTJSC0gkVtplQPrBqvO52LnaWa14g6ZNh",
     );
+    // His embed code names Pipedrive's loader; the site loads the same one.
+    expect(PIPEDRIVE_LOADER_SRC).toBe("https://webforms.pipedrive.com/f/loader");
   });
 
   it("is what every Start Your Application button leads to: all of them go to /contact", () => {
@@ -79,6 +91,56 @@ describe("Tim's form", () => {
   it("no longer promises a Student Portal account, which a Pipedrive form cannot create", () => {
     expect(CONTACT).not.toContain("You'll also get your own Student Portal account");
     expect(CONTACT).toContain("a member of our team will contact you personally");
+  });
+});
+
+describe("Tim's revised form of 20 December 2026", () => {
+  // Tim Hunt, 20 December 2026: "Please replace the existing Pipedrive
+  // registration form in both locations: 1. Main WSA website registration
+  // page. 2. Claudia's personal landing page."
+  it("is on the two pages he named, /contact and Claudia's page", () => {
+    expect(stripComments(CONTACT).match(/embedUrl=\{REGISTRATION_FORM_URL\}/g)).toHaveLength(1);
+    expect(CLAUDIA_PAGE.form.embedUrl).toBe(REGISTRATION_FORM_URL);
+  });
+
+  // "The original embed code is retained as a backup."
+  it("keeps the original form of 14 November 2026 as the backup, exactly as he sent it", () => {
+    expect(ORIGINAL_REGISTRATION_FORM_URL).toBe(
+      "https://webforms.pipedrive.com/f/ctvQhNxYDb7IJn9tWaOdddYbPkg4UqRGmkTf7T91AfKENzMr8pOcVbBKsWgerujteP",
+    );
+    expect(ORIGINAL_REGISTRATION_FORM_URL).not.toBe(REGISTRATION_FORM_URL);
+  });
+
+  // He named two places and has not yet approved the new form, so the
+  // Nigeria page is not moved until he says so.
+  it("leaves the Nigeria page, which he did not name, on the original form", () => {
+    const code = stripComments(NIGERIA);
+    expect(code).toContain("embedUrl={ORIGINAL_REGISTRATION_FORM_URL}");
+    expect(code).not.toMatch(/[^_]REGISTRATION_FORM_URL/);
+  });
+
+  // "The existing Google Ads tracking arrangements, including wbraid,
+  // gbraid and gclid, are preserved." They are handed to every Pipedrive
+  // form on the site before any page renders, whichever form it is.
+  it("keeps the Google Ads click IDs going to whichever form is embedded", () => {
+    const code = stripComments(MAIN);
+    expect(code).toContain("captureAdClickIds();");
+    expect(code).toContain("exposeAdClickIdsToPipedriveForms();");
+    expect(code.indexOf("exposeAdClickIdsToPipedriveForms();")).toBeLessThan(code.indexOf("createRoot("));
+  });
+
+  // "The existing registration confirmation page is retained."
+  it("keeps the confirmation page where it was, for both pages", () => {
+    expect(REGISTRATION_THANK_YOU_PATH).toBe("/contact/thank-you");
+    expect(CLAUDIA_PAGE.thankYouPath).toBe(REGISTRATION_THANK_YOU_PATH);
+  });
+
+  // "Claudia's WhatsApp number is displayed correctly as +44 7341 905 979".
+  it("shows Claudia's WhatsApp number as he wrote it, on her page and on the confirmation page", () => {
+    expect(CLAUDIA_PAGE.person.whatsapp).toBe("+44 7341 905 979");
+    expect(CLAUDIA_PAGE.person.whatsappDigits).toBe("447341905979");
+    expect(FIRST_CONTACT.whatsapp).toBe("+44 7341 905 979");
+    expect(FIRST_CONTACT.whatsappDigits).toBe("447341905979");
   });
 });
 
