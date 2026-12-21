@@ -34,6 +34,12 @@
  * Owner and Source Owner and, since Tim set it on 15 November 2026, sends
  * the student to /contact/thank-you. So Claudia has no thank-you page of
  * her own.
+ *
+ * REVISED 20 DECEMBER 2026. Tim Hunt's email of that date, "WSA Website and
+ * Claudia's Landing Page: New Registration Form", replaces that form here
+ * and on /contact with his revised one (client/src/lib/registrationForm.ts,
+ * REVISED 20 DECEMBER 2026). Same email: "Claudia's WhatsApp number is
+ * displayed correctly as +44 7341 905 979", which is the number above.
  */
 import type { CounsellorLandingContent } from "./counsellorLandingPage";
 import { REGISTRATION_FORM_URL, REGISTRATION_THANK_YOU_PATH } from "./registrationForm";
@@ -113,7 +119,8 @@ export const CLAUDIA_PAGE = Object.freeze({
   },
 
   form: {
-    // Tim Hunt's Website Registration Form, from his links document.
+    // Tim Hunt's Website Registration Form: since 20 December 2026 his
+    // revised form, the same one as on /contact.
     embedUrl: REGISTRATION_FORM_URL,
     heading: "Prefer Claudia to contact you?",
     supporting: "Leave your details and Claudia will contact you to discuss your study plans.",

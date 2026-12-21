@@ -117,10 +117,13 @@ describe("the page Tim's mock-up shows", () => {
     expect(VALID_CLIENT_ROUTES).toContain("/student-success-stories");
   });
 
-  it("embeds the Website Registration Form from Tim's links document, which already routes to Claudia", () => {
+  // Until 20 December 2026 this was the form from Tim's links document. His
+  // email of that date replaced it here and on /contact with his revised
+  // form (client/src/lib/registrationForm.ts, REVISED 20 DECEMBER 2026).
+  it("embeds Tim's revised Website Registration Form of 20 December 2026, the same one as /contact", () => {
     expect(C.form.embedUrl).toBe(REGISTRATION_FORM_URL);
     expect(C.form.embedUrl).toBe(
-      "https://webforms.pipedrive.com/f/ctvQhNxYDb7IJn9tWaOdddYbPkg4UqRGmkTf7T91AfKENzMr8pOcVbBKsWgerujteP",
+      "https://webforms.pipedrive.com/f/6FCGCDPyHvrRVv46h4R7PYk50MMABsPCxZTJSC0gkVtplQPrBqvO52LnaWa14g6ZNh",
     );
     expect(C.form.heading).toBe("Prefer Claudia to contact you?");
   });
