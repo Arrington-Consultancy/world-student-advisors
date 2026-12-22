@@ -10,7 +10,7 @@ import {
   OTHER_DESTINATIONS_NOTE,
 } from "@/lib/nigeriaLanding";
 import PipedriveFormEmbed from "@/components/PipedriveFormEmbed";
-import { ORIGINAL_REGISTRATION_FORM_URL } from "@/lib/registrationForm";
+import { REGISTRATION_FORM_URL } from "@/lib/registrationForm";
 
 /**
  * Nigeria postgraduate landing page. Live since 12 September 2026.
@@ -29,11 +29,15 @@ import { ORIGINAL_REGISTRATION_FORM_URL } from "@/lib/registrationForm";
  * routes the registration to Claudia and sends the emails. Until then a
  * short form here handed over to the website's own sign-up on /contact.
  *
- * STILL THE 14 NOVEMBER FORM. On 20 December 2026 Tim Hunt sent a revised
- * form for two places, the main registration page and Claudia's page. He
- * did not name this page and has not yet approved the new form, so this
- * page keeps the original (ORIGINAL_REGISTRATION_FORM_URL) until he says
- * otherwise.
+ * THE REVISED FORM SINCE 22 DECEMBER 2026. On 20 December 2026 Tim Hunt
+ * sent a revised form for two places, the main registration page and
+ * Claudia's page. He did not name this page, so it kept his original form
+ * of 14 November. On 22 December 2026 that original form was no longer in
+ * Pipedrive: its address answered "The form you are looking for doesn't
+ * exist", and this page showed that message where the form should be. So
+ * the page now embeds the revised form (REGISTRATION_FORM_URL), which he
+ * called "our Gold Standard for all WSA landing pages". It is the only
+ * registration form of his that still exists.
  */
 
 const FLAG_GREEN = "#008751";
@@ -72,7 +76,7 @@ function RegistrationForm({ id }: { id: string }) {
       </p>
       <p className="pb-2 text-sm text-gray-600">Leave your details and our team will contact you.</p>
       <PipedriveFormEmbed
-        embedUrl={ORIGINAL_REGISTRATION_FORM_URL}
+        embedUrl={REGISTRATION_FORM_URL}
         privacyLine="We use your details to advise you on studying abroad."
       />
     </div>

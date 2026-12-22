@@ -230,11 +230,12 @@ describe("the page embeds Tim Hunt's Pipedrive Website Registration Form (14 Nov
     expect(page).not.toMatch(/createStudentLead|submitStudent|useMutation/);
   });
 
-  // Still his form of 14 November: his revised form of 20 December 2026 was
-  // for the main registration page and Claudia's page, and he did not name
-  // this one (client/src/lib/registrationForm.ts).
+  // His revised form of 20 December 2026 since 22 December, when his form
+  // of 14 November was no longer in Pipedrive and this page showed "The
+  // form you are looking for doesn't exist" (client/src/lib/registrationForm.ts).
   it("embeds Tim's registration form once, through Pipedrive's loader", () => {
-    expect(page).toContain("embedUrl={ORIGINAL_REGISTRATION_FORM_URL}");
+    expect(page).toContain("embedUrl={REGISTRATION_FORM_URL}");
+    expect(page).not.toContain("ORIGINAL_REGISTRATION_FORM_URL");
     expect(page.match(/<RegistrationForm id=/g)).toHaveLength(1);
     expect(page).not.toContain("EnquiryForm");
   });

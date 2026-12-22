@@ -25,8 +25,10 @@ import { CLAUDIA_PAGE } from "../../client/src/lib/speakToClaudia";
  *
  * Since 20 December 2026 the form is his revised one, on /contact and on
  * Claudia's page, the two places he named. The original stays in the code
- * as the backup he asked for, and stays on the Nigeria page, which he did
- * not name.
+ * as the backup he asked for. It stayed on the Nigeria page, which he did
+ * not name, until 22 December 2026, when it was no longer in Pipedrive and
+ * the page was showing "The form you are looking for doesn't exist". No
+ * page embeds it now.
  */
 
 const CONTACT = readFileSync("client/src/pages/Contact.tsx", "utf8");
@@ -111,12 +113,32 @@ describe("Tim's revised form of 20 December 2026", () => {
     expect(ORIGINAL_REGISTRATION_FORM_URL).not.toBe(REGISTRATION_FORM_URL);
   });
 
-  // He named two places and has not yet approved the new form, so the
-  // Nigeria page is not moved until he says so.
-  it("leaves the Nigeria page, which he did not name, on the original form", () => {
+  // He named two places, so the Nigeria page kept the original. On
+  // 22 December 2026 the original was no longer in Pipedrive ("The form you
+  // are looking for doesn't exist") and the page had no working form.
+  it("has the Nigeria page on the revised form, now the original is gone from Pipedrive", () => {
     const code = stripComments(NIGERIA);
-    expect(code).toContain("embedUrl={ORIGINAL_REGISTRATION_FORM_URL}");
-    expect(code).not.toMatch(/[^_]REGISTRATION_FORM_URL/);
+    expect(code.match(/embedUrl=\{REGISTRATION_FORM_URL\}/g)).toHaveLength(1);
+    expect(code).not.toContain("ORIGINAL_REGISTRATION_FORM_URL");
+  });
+
+  // A page that embeds a form Pipedrive no longer has shows Pipedrive's
+  // error where the form should be, and takes no registrations.
+  it("embeds the original form on no page at all", () => {
+    const original = ORIGINAL_REGISTRATION_FORM_URL.split("/").at(-1)!;
+    const everySource = (dir: string): string[] =>
+      readdirSync(dir).flatMap(name => {
+        const full = path.join(dir, name);
+        return statSync(full).isDirectory() ? everySource(full) : /\.tsx?$/.test(name) ? [full] : [];
+      });
+    // The one file that may name it is the one that keeps it as the backup.
+    const keeper = path.join("client", "src", "lib", "registrationForm.ts");
+    const users = everySource("client/src").filter(file => {
+      if (file === keeper) return false;
+      const code = stripComments(readFileSync(file, "utf8"));
+      return code.includes("ORIGINAL_REGISTRATION_FORM_URL") || code.includes(original);
+    });
+    expect(users).toEqual([]);
   });
 
   // "The existing Google Ads tracking arrangements, including wbraid,
