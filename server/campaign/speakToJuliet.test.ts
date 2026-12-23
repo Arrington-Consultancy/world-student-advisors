@@ -82,13 +82,21 @@ function renderedCopy(): string {
   ].join(" ");
 }
 
-/** The embed code exactly as Tim Hunt sent it on 23 September 2026. */
-const TIM_EMBED_URL = "https://webforms.pipedrive.com/f/6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr";
+/**
+ * The form exactly as Tim Hunt sent it on 23 December 2026 ("Juliet LP":
+ * "Please replace the existing registration form on Juliet's Lagos landing
+ * page with the following"). It replaces his form of 23 September 2026.
+ * The loader is the one he supplied with the first form, unchanged.
+ */
+const TIM_EMBED_URL = "https://webforms.pipedrive.com/f/6qfl18M01HrwFUcJxjbQcvVF8j1mJINaUKXqjxrsJCeFJ8OLuposCRVXhhRnlUB5L5";
+/** His first form, which the page carried until 23 December 2026. */
+const TIM_FIRST_EMBED_URL = "https://webforms.pipedrive.com/f/6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr";
 const TIM_LOADER_SRC = "https://webforms.pipedrive.com/f/loader";
 
 describe("the form is Tim Hunt's Pipedrive form, unaltered", () => {
   it("embeds the exact form he supplied, through the exact loader he supplied", () => {
     expect(PIPEDRIVE_FORM.embedUrl).toBe(TIM_EMBED_URL);
+    expect(PIPEDRIVE_FORM.embedUrl).not.toBe(TIM_FIRST_EMBED_URL);
     expect(PIPEDRIVE_FORM.loaderSrc).toBe(TIM_LOADER_SRC);
     // The placeholder carries Pipedrive's class and data attribute, which is
     // what its loader looks for. Nothing about the form is reproduced here.
