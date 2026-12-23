@@ -42,13 +42,18 @@
  * registration page. 2. Claudia's personal landing page." So /contact and
  * /speak-to-claudia embed his form of 20 December (REGISTRATION_FORM_URL).
  *
- * THE NIGERIA PAGE IS NOT ONE OF THE TWO HE NAMED, so it keeps his form of
- * 14 November (ORIGINAL_REGISTRATION_FORM_URL) until he says otherwise. He
- * has not yet approved the new form: "Please let me know once both pages
- * have been updated so that I can undertake the final live tests before
- * approving the new form. This revised form will become our Gold Standard
- * for all WSA landing pages." Moving the Nigeria page is one line in
- * client/src/pages/NigeriaPostgraduate.tsx.
+ * THE NIGERIA PAGE WAS NOT ONE OF THE TWO HE NAMED, so it kept his form of
+ * 14 November (ORIGINAL_REGISTRATION_FORM_URL). He had not yet approved the
+ * new form: "Please let me know once both pages have been updated so that I
+ * can undertake the final live tests before approving the new form. This
+ * revised form will become our Gold Standard for all WSA landing pages."
+ *
+ * THE ORIGINAL FORM IS GONE (22 DECEMBER 2026). On that date Pipedrive
+ * answered "The form you are looking for doesn't exist" for the form of
+ * 14 November (its address returned 404), and the Nigeria page was showing
+ * that message where the form should be. Every other Pipedrive form on the
+ * site still answered. So the Nigeria page now embeds the revised form
+ * too, and no page embeds the original.
  *
  * WHAT HE ASKED TO BE KEPT on 20 December, and where each one lives:
  *  - "The existing Google Ads tracking arrangements, including wbraid,
@@ -56,10 +61,13 @@
  *    embedded: client/src/lib/adClickIds.ts hands the click IDs to every
  *    Pipedrive form on the site. They reach Pipedrive only if the form has
  *    hidden fields named gclid, gbraid and wbraid, which is set on the form
- *    in Pipedrive, not here.
+ *    in Pipedrive, not here. Read on 22 December 2026, the revised form's
+ *    own published definition has those three hidden fields, each filled
+ *    from a JavaScript variable of the same name.
  *  - "The existing registration confirmation page is retained."
- *    /contact/thank-you is unchanged. The new form needs the same redirect
- *    setting in Pipedrive that the original has.
+ *    /contact/thank-you is unchanged. Read on 22 December 2026, the revised
+ *    form's own published definition sends the student there after a
+ *    successful submission.
  *  - "Claudia's WhatsApp number is displayed correctly as +44 7341 905
  *    979": FIRST_CONTACT below and client/src/lib/speakToClaudia.ts.
  *  - "The original embed code is retained as a backup":
@@ -74,9 +82,14 @@ export const REGISTRATION_FORM_URL =
 /**
  * Tim Hunt's original form, 14 November 2026, exactly as he sent it. Kept
  * as the backup he asked for on 20 December 2026 ("The original embed code
- * is retained as a backup"), and still the form on the Nigeria postgraduate
- * page. To go back to it, point REGISTRATION_FORM_URL at this. The original
- * embed code in full, in the same shape as the one he sent on 20 December:
+ * is retained as a backup").
+ *
+ * DO NOT EMBED IT AS IT STANDS. On 22 December 2026 Pipedrive answered "The
+ * form you are looking for doesn't exist" for this address, so a page that
+ * embeds it shows that message and takes no registrations. It is a record
+ * of the code he sent, and a way back only if Tim Hunt confirms the form is
+ * in Pipedrive again. No page embeds it. The original embed code in full,
+ * in the same shape as the one he sent on 20 December:
  *
  *   <div class="pipedriveWebForms" data-pd-webforms="https://webforms.pipedrive.com/f/ctvQhNxYDb7IJn9tWaOdddYbPkg4UqRGmkTf7T91AfKENzMr8pOcVbBKsWgerujteP"><script src="https://webforms.pipedrive.com/f/loader"></script></div>
  */
