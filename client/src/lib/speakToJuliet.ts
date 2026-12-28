@@ -485,20 +485,20 @@ export const WITHDRAWN_PODCAST_IDS: ReadonlyArray<string> = Object.freeze([
  * the data attribute and replaces it with the form in an iframe; nothing on
  * this site sees the submission.
  *
- * WHAT THE FIRST FORM DID IN PIPEDRIVE, from the read-only inventory of 22
- * September and Tim's own note of 24 September: it created a Lead owned by
+ * WHAT THIS FORM DOES IN PIPEDRIVE, from the read-only inventory of 22
+ * September and Tim's own note of 24 September: it creates a Lead owned by
  * Glenice Owino, titled with Juliet's name and carrying the note that Juliet
  * qualifies the student before Glenice makes contact, and Pipedrive's own
  * automation distributed it to Tim, Eldah, Juliet and Glenice. It had
  * reCAPTCHA. It asked first name, family name, email, telephone or WhatsApp,
  * what the person wants to study and their preferred destination.
  *
- * REVISED 23 DECEMBER 2026. Tim Hunt's email of that date to Tom Arrington,
+ * REPLACED ON 23 DECEMBER 2026, FOR FIVE DAYS. Tim Hunt's email of that date to Tom Arrington,
  * "Juliet LP": "I have now completed the testing of Juliet's new Gold
  * Standard Pipedrive registration form. Please replace the existing
  * registration form on Juliet's Lagos landing page with the following".
- * So embedUrl below is his new form, exactly as he sent it. Only the form
- * changes: "Please retain the existing landing page URL, design and Google
+ * So embedUrl became that form, exactly as he sent it. Only the form
+ * changed: "Please retain the existing landing page URL, design and Google
  * Ads tracking arrangements, as Juliet's advertising campaign is active."
  *
  * WHAT HE SAID THE NEW FORM DOES: "The new form is configured to redirect
@@ -509,14 +509,21 @@ export const WITHDRAWN_PODCAST_IDS: ReadonlyArray<string> = Object.freeze([
  * after a successful submission, and has hidden fields named gclid, gbraid
  * and wbraid, each filled from a JavaScript variable of the same name. The
  * site already offers those three to every Pipedrive form
- * (client/src/lib/adClickIds.ts). His first form had no such fields.
+ * (client/src/lib/adClickIds.ts). The form below has no such fields.
  *
- * THE FIRST FORM, on this page from 24 September to 23 December 2026, in
- * case he asks to go back to it. It still answered on 23 December 2026:
- *   https://webforms.pipedrive.com/f/6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr
+ * BACK TO THE FIRST FORM, 28 DECEMBER 2026. Tim Hunt's email of that date to
+ * Tom Arrington, "URGENT Juliet's Campaign is running": the page was "displaying
+ * a Pipedrive error stating that the form does not exist", he had "checked the
+ * original Pipedrive form and confirmed that it is active", and he supplied its
+ * embed code to put back. Checked the same day: the 23 December form answered
+ * 404 from Pipedrive and the first form answered 200. So embedUrl is the first
+ * form again, and the page address is unchanged because the adverts use it.
+ *
+ * THE 23 DECEMBER FORM. DO NOT EMBED IT unless Pipedrive serves it again:
+ *   https://webforms.pipedrive.com/f/6qfl18M01HrwFUcJxjbQcvVF8j1mJINaUKXqjxrsJCeFJ8OLuposCRVXhhRnlUB5L5
  */
 export const PIPEDRIVE_FORM = Object.freeze({
-  embedUrl: "https://webforms.pipedrive.com/f/6qfl18M01HrwFUcJxjbQcvVF8j1mJINaUKXqjxrsJCeFJ8OLuposCRVXhhRnlUB5L5",
+  embedUrl: "https://webforms.pipedrive.com/f/6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr",
   loaderSrc: "https://webforms.pipedrive.com/f/loader",
   /**
    * Tim Hunt's wording of 26 September 2026, forwarded by Tom Arrington. The
