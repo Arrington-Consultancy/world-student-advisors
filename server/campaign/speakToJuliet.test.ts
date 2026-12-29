@@ -83,11 +83,11 @@ function renderedCopy(): string {
 }
 
 /**
- * The form exactly as Tim Hunt sent it on 23 September 2026 and again on 28
- * December 2026 ("URGENT Juliet's Campaign is running"), when the form that
- * had replaced it for five days no longer existed in Pipedrive.
+ * The form exactly as Tim Hunt sent it on 29 December 2026 ("Winnie and Juliet
+ * Gold Standard Registration Forms"). The loader is the one he supplied with
+ * the first form, unchanged.
  */
-const TIM_EMBED_URL = "https://webforms.pipedrive.com/f/6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr";
+const TIM_EMBED_URL = "https://webforms.pipedrive.com/f/6qfIP9gtpUmAldfA2AMVY1UuFfNIrPtXxSgm0JqlMR8OjKAELIofZ0GUiekGBtBFWX";
 /** His form of 23 December 2026, gone from Pipedrive by 28 December 2026. */
 const TIM_REMOVED_EMBED_URL = "https://webforms.pipedrive.com/f/6qfl18M01HrwFUcJxjbQcvVF8j1mJINaUKXqjxrsJCeFJ8OLuposCRVXhhRnlUB5L5";
 const TIM_LOADER_SRC = "https://webforms.pipedrive.com/f/loader";

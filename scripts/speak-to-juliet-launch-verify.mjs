@@ -25,9 +25,9 @@ const SITE = process.env.SITE ?? "https://www.worldstudentadvisors.com";
 const OUT = process.env.OUT_DIR ?? ".";
 const EXPECTED_WHATSAPP = "2348035837934";
 const EXPECTED_MESSAGE = "Hello Juliet, I saw the WSA page and I would like to ask about studying abroad.";
-// Tim Hunt's form of 23 September 2026, put back on 28 December 2026 when the
-// form that had replaced it on 23 December no longer existed in Pipedrive.
-const EXPECTED_FORM_ID = "6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr";
+// Tim Hunt's rebuilt form of 29 December 2026 ("Winnie and Juliet Gold Standard
+// Registration Forms").
+const EXPECTED_FORM_ID = "6qfIP9gtpUmAldfA2AMVY1UuFfNIrPtXxSgm0JqlMR8OjKAELIofZ0GUiekGBtBFWX";
 const EXPECTED_FORM_URL = `https://webforms.pipedrive.com/f/${EXPECTED_FORM_ID}`;
 const EXPECTED_LOADER = "https://webforms.pipedrive.com/f/loader";
 const WITHDRAWN_PODCAST_IDS = ["SZjjr2T3qTU", "fR4j72Jbk5Y"];
