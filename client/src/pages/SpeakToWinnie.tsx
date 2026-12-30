@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import PipedriveFormEmbed from "@/components/PipedriveFormEmbed";
+import WsaFormLogo from "@/components/WsaFormLogo";
 import {
   BOOKS,
   COPY,
@@ -323,6 +324,7 @@ export default function SpeakToWinnie() {
       <section id={FORM_ANCHOR} className="scroll-mt-24 bg-[#f5f4ef]">
         <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:py-14">
           <h2 className="sr-only">{c.form.heading}</h2>
+          <WsaFormLogo className="mb-6" />
           <PipedriveFormEmbed
             embedUrl={WINNIE_FORM_URL}
             privacyLine={c.form.privacy}
