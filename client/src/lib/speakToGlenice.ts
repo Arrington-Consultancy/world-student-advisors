@@ -32,9 +32,14 @@
  * only that she completed the training: the British Council does not
  * endorse or accredit agents.
  *
- * THE FORM is "Glenice's Pipedrive form" from the links document, embedded
- * exactly as supplied. Tim set its redirect to /speak-to-glenice/thank-you on
- * 16 November 2026; Glenice tests her own form.
+ * THE FORM is Tim Hunt's "Gold Standard" form for Glenice, embedded exactly as
+ * supplied: his email to Tom Arrington of 30 December 2026, "WSA Website:
+ * Update Three Personal Landing Page Registration Forms", which also asks to
+ * "retain the existing landing page content, design and personalised thank
+ * you pages". It redirects to /speak-to-glenice/thank-you, as her first form did.
+ * It replaces the form of 12 November 2026
+ * (https://webforms.pipedrive.com/f/6FnUG6dlB0AuBLmC0Umw5eoeGKcawiB4F4CuMxVTp2QzslXYC8LYTuBXAKiTWIAblh),
+ * which Tim has since renamed "Obsolete" in Pipedrive.
  */
 import type { CounsellorLandingContent } from "./counsellorLandingPage";
 
@@ -122,8 +127,8 @@ export const GLENICE_PAGE = Object.freeze({
   },
 
   form: {
-    // "Glenice's Pipedrive form", Tim Hunt's links document, 12 November 2026.
-    embedUrl: "https://webforms.pipedrive.com/f/6FnUG6dlB0AuBLmC0Umw5eoeGKcawiB4F4CuMxVTp2QzslXYC8LYTuBXAKiTWIAblh",
+    // Tim Hunt's "Gold Standard" form, 30 December 2026, exactly as he sent it.
+    embedUrl: "https://webforms.pipedrive.com/f/ctvSXOOM2LLYWjf0fLvR2rjMyCs9HFReXig2U45CGwAnwZ0z9sb7OyIfPqHiDdWIvx",
     heading: "Prefer Glenice to contact you?",
     supporting: "Leave your details and Glenice will contact you to discuss your study plans.",
     privacyLine: "Your details go to WSA’s student records system so that Glenice can contact you.",

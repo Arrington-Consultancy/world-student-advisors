@@ -36,9 +36,14 @@
  * grey margin of the screenshot trimmed. The page says only that she
  * completed the training.
  *
- * THE FORM is "Manet's Pipedrive form" from the links document, embedded
- * exactly as supplied. Tim set its redirect to /speak-to-manet/thank-you on
- * 16 November 2026; Manet tests her own form.
+ * THE FORM is Tim Hunt's "Gold Standard" form for Manet, embedded exactly as
+ * supplied: his email to Tom Arrington of 30 December 2026, "WSA Website:
+ * Update Three Personal Landing Page Registration Forms", which also asks to
+ * "retain the existing landing page content, design and personalised thank
+ * you pages". It redirects to /speak-to-manet/thank-you, as her first form did.
+ * It replaces the form of 12 November 2026
+ * (https://webforms.pipedrive.com/f/5VLj1bLK2vka3aEDr9bzwJiq932HJNhcSd8cj1MCh714Ly41QrnLVJFYd1uTVzdLGz),
+ * which Tim has since renamed "Obsolete" in Pipedrive.
  *
  * PUBLICATION: Tim Hunt, 16 November 2026: "Glenice and Manet's pages
  * looks good. Please publish the pages". Her email had still not been
@@ -130,8 +135,8 @@ export const MANET_PAGE = Object.freeze({
   },
 
   form: {
-    // "Manet's Pipedrive form", Tim Hunt's links document, 12 November 2026.
-    embedUrl: "https://webforms.pipedrive.com/f/5VLj1bLK2vka3aEDr9bzwJiq932HJNhcSd8cj1MCh714Ly41QrnLVJFYd1uTVzdLGz",
+    // Tim Hunt's "Gold Standard" form, 30 December 2026, exactly as he sent it.
+    embedUrl: "https://webforms.pipedrive.com/f/6q9PBQpEJ6yYubsizB6JEq5gMLzvTpSGFLRg1BkJa4zv0ZjBmBsmnkkCxttD6Sly71",
     heading: "Prefer Manet to contact you?",
     supporting: "Leave your details and Manet will contact you to discuss your study plans.",
     privacyLine: "Your details go to WSA’s student records system so that Manet can contact you.",
