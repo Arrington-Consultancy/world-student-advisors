@@ -32,8 +32,14 @@
  * THE VIDEO is WSA 034, "Eldah Therone, Team Leader WSA", already in the
  * Student Support Library; Tim's link is its library page.
  *
- * THE FORM is Tim's tested Pipedrive form, "Speak to Eldah", embedded
- * exactly as he sent it.
+ * THE FORM is Tim Hunt's "Gold Standard" form for Eldah, embedded exactly as
+ * supplied: his email to Tom Arrington of 30 December 2026, "WSA Website:
+ * Update Three Personal Landing Page Registration Forms", which also asks to
+ * "retain the existing landing page content, design and personalised thank
+ * you pages". It redirects to /speak-to-eldah/thank-you, as her first form did.
+ * It replaces the form of 12 November 2026
+ * (https://webforms.pipedrive.com/f/6rJKJRIG1HiEmgyINvRSmovbZiPwVnlN23DlkYHqaI6HgnEAICQLikJDzRLpBxSUcH),
+ * which Tim has since renamed "Obsolete" in Pipedrive.
  */
 import type { CounsellorLandingContent } from "./counsellorLandingPage";
 
@@ -120,8 +126,8 @@ export const ELDAH_PAGE = Object.freeze({
   },
 
   form: {
-    // Tim Hunt's tested form, 12 November 2026, exactly as he sent it.
-    embedUrl: "https://webforms.pipedrive.com/f/6rJKJRIG1HiEmgyINvRSmovbZiPwVnlN23DlkYHqaI6HgnEAICQLikJDzRLpBxSUcH",
+    // Tim Hunt's "Gold Standard" form, 30 December 2026, exactly as he sent it.
+    embedUrl: "https://webforms.pipedrive.com/f/63j3ixHPrP9pMJvqAINZkVuyHvJOZayqN589xRzQ81Ogs8MKeeMyUuMueCZJML2Vov",
     heading: "Prefer Eldah to contact you?",
     supporting: "Leave your details and Eldah will contact you to discuss your study plans.",
     privacyLine: "Your details go to WSA’s student records system so that Eldah can contact you.",

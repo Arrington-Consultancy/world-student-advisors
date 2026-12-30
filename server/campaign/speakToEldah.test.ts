@@ -121,9 +121,9 @@ describe("the page Tim's mock-up shows", () => {
     expect(VALID_CLIENT_ROUTES).toContain("/student-success-stories");
   });
 
-  it("embeds Tim's tested Pipedrive form exactly, through Pipedrive's loader", () => {
+  it("embeds Tim's Gold Standard form of 30 December 2026 exactly, through Pipedrive's loader", () => {
     expect(E.form.embedUrl).toBe(
-      "https://webforms.pipedrive.com/f/6rJKJRIG1HiEmgyINvRSmovbZiPwVnlN23DlkYHqaI6HgnEAICQLikJDzRLpBxSUcH",
+      "https://webforms.pipedrive.com/f/63j3ixHPrP9pMJvqAINZkVuyHvJOZayqN589xRzQ81Ogs8MKeeMyUuMueCZJML2Vov",
     );
     expect(E.form.heading).toBe("Prefer Eldah to contact you?");
     expect(stripComments(PAGE)).toContain("data-pd-webforms={form.embedUrl}");
