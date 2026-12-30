@@ -12,7 +12,7 @@
  * WHAT IS NOT FROM THE MOCK-UP, and why:
  *  - The mock-up labels its form "Enquiry form preview, no details will be
  *    sent". That described the mock-up. The page embeds his real form.
- *  - His form carries its own "Speak to Winnie" title and introduction, so
+ *  - His form carries its own title and introduction, so
  *    the page does not print them a second time above it.
  *  - The mock-up's top bar shows three links (Study options, Our team,
  *    Contact Winnie). The page keeps the logo-only header every personal
@@ -39,9 +39,19 @@ export const PAGE_PATH = "/speak-to-winnie";
 /** Where the form can send a student after they submit it. Tim sets that redirect in Pipedrive. */
 export const THANK_YOU_PATH = "/speak-to-winnie/thank-you";
 
-/** Tim's form, "Speak to Winnie", exactly as supplied on 15 December 2026. */
+/**
+ * Tim's rebuilt form, exactly as he sent it on 29 December 2026 ("Winnie and
+ * Juliet Gold Standard Registration Forms"). Its published definition, read the
+ * same day, sends the student to THANK_YOU_PATH and has hidden gclid, gbraid and
+ * wbraid fields, which the site fills (client/src/lib/adClickIds.ts).
+ *
+ * His first form, supplied on 15 December 2026 and kept here because he asked to
+ * "keep the original form links available for reference". It no longer existed in
+ * Pipedrive by 28 December 2026, so do not embed it:
+ *   https://webforms.pipedrive.com/f/6OtN80JSAcRBnRkivkvdu7FIW6mncYd24v0snPa51MmX4tsuESnPKcPq6zTNb8s9Gz
+ */
 export const WINNIE_FORM_URL =
-  "https://webforms.pipedrive.com/f/6OtN80JSAcRBnRkivkvdu7FIW6mncYd24v0snPa51MmX4tsuESnPKcPq6zTNb8s9Gz";
+  "https://webforms.pipedrive.com/f/6rGnl3rTVqg1erurARkl1VetqgID0g1a2N0OCKBNgCugJJKwnIpKpXT2BVhLgrbMNZ";
 
 /** The id the "Ask Winnie to contact me" link jumps to. */
 export const FORM_ANCHOR = "enquiry";

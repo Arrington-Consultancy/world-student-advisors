@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import WsaFormLogo from "@/components/WsaFormLogo";
 import { Check, CreditCard, FileCheck, GraduationCap, LifeBuoy, Mail, MessageCircle, MessagesSquare, Phone, Plane, Play, Stamp } from "lucide-react";
 import {
   AVAILABILITY_NOTE,
@@ -230,6 +231,7 @@ function PipedriveForm({ id }: { id: string }) {
       </p>
       <p className="pb-3 text-sm text-gray-600">{PIPEDRIVE_FORM.supporting}</p>
 
+      <WsaFormLogo className="mb-4" />
       <div
         ref={host}
         className="pipedriveWebForms min-w-0 max-w-full"

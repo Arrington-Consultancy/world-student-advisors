@@ -497,8 +497,8 @@ export const WITHDRAWN_PODCAST_IDS: ReadonlyArray<string> = Object.freeze([
  * "Juliet LP": "I have now completed the testing of Juliet's new Gold
  * Standard Pipedrive registration form. Please replace the existing
  * registration form on Juliet's Lagos landing page with the following".
- * So embedUrl below is his new form, exactly as he sent it. Only the form
- * changes: "Please retain the existing landing page URL, design and Google
+ * So embedUrl became that form, exactly as he sent it. Only the form
+ * changed: "Please retain the existing landing page URL, design and Google
  * Ads tracking arrangements, as Juliet's advertising campaign is active."
  *
  * WHAT HE SAID THE NEW FORM DOES: "The new form is configured to redirect
@@ -511,12 +511,23 @@ export const WITHDRAWN_PODCAST_IDS: ReadonlyArray<string> = Object.freeze([
  * site already offers those three to every Pipedrive form
  * (client/src/lib/adClickIds.ts). His first form had no such fields.
  *
- * THE FIRST FORM, on this page from 24 September to 23 December 2026, in
- * case he asks to go back to it. It still answered on 23 December 2026:
- *   https://webforms.pipedrive.com/f/6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr
+ * REBUILT 29 DECEMBER 2026. By 28 December the 23 December form no longer
+ * existed in Pipedrive and the page showed "the form does not exist". Tim
+ * Hunt's email of 29 December to Tom Arrington, "WSA Website: Winnie and Juliet
+ * Gold Standard Registration Forms": "We have now rebuilt the Gold Standard
+ * Pipedrive registration forms and associated automations for Winnie and
+ * Juliet." So embedUrl below is the rebuilt form, exactly as he sent it. Its
+ * published definition, read the same day, has the same thank-you page and the
+ * same three hidden fields as the 23 December form.
+ *
+ * HIS EARLIER FORMS, kept because he asked to "keep the original form links
+ * available for reference". The first answered on 29 December 2026; the second
+ * did not, so do not embed it:
+ *   23 September: https://webforms.pipedrive.com/f/6q9NP6Qklnnpo5qbQ9NZiyPUfxG86g8tN4BJztkTp80lcM8G8dExsiKe6jTWJCzYwr
+ *   23 December:  https://webforms.pipedrive.com/f/6qfl18M01HrwFUcJxjbQcvVF8j1mJINaUKXqjxrsJCeFJ8OLuposCRVXhhRnlUB5L5
  */
 export const PIPEDRIVE_FORM = Object.freeze({
-  embedUrl: "https://webforms.pipedrive.com/f/6qfl18M01HrwFUcJxjbQcvVF8j1mJINaUKXqjxrsJCeFJ8OLuposCRVXhhRnlUB5L5",
+  embedUrl: "https://webforms.pipedrive.com/f/6qfIP9gtpUmAldfA2AMVY1UuFfNIrPtXxSgm0JqlMR8OjKAELIofZ0GUiekGBtBFWX",
   loaderSrc: "https://webforms.pipedrive.com/f/loader",
   /**
    * Tim Hunt's wording of 26 September 2026, forwarded by Tom Arrington. The
